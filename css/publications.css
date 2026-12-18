@@ -259,3 +259,72 @@
     font-size: 14px;
     padding: 10px;
 }
+/* ---------- Compact publication list ---------- */
+
+/* The year header and the venue already show the date */
+.publication-grid .index-publication-item .publication-date {
+    display: none;
+}
+
+.publication-grid .index-publication-item .publication-content-div .publication-title {
+    font-weight: 700;
+}
+
+.publication-grid .index-publication-item .publication-content-div .publication-author {
+    font-size: 14px;
+    font-weight: 400;
+    color: #333333;
+}
+
+.publication-date-header {
+    margin-top: 26px;
+    margin-bottom: 10px;
+}
+
+/* Publications page (the main page keeps its two-column grid) */
+.publication-grid:not(.index-publication-grid) .index-publication-item {
+    margin: 8px 0;
+    padding: 10px 14px;
+}
+
+@media screen and (min-width: 451px) {
+    .publication-grid:not(.index-publication-grid) .index-publication-item {
+        align-items: center;
+        gap: 16px;
+    }
+    .publication-grid:not(.index-publication-grid) .index-publication-item .publication-image {
+        width: 130px;
+        height: 82px;
+        flex-shrink: 0;
+        object-fit: contain;
+    }
+    .publication-grid:not(.index-publication-grid) .index-publication-item .publication-content-div {
+        width: auto;
+        flex: 1;
+        margin-left: 0;
+    }
+}
+
+/* Phones keep the thumbnail beside the text instead of above it */
+@media screen and (max-width: 450px) {
+    .publication-grid:not(.index-publication-grid) .index-publication-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin: 8px 0;
+    }
+    .publication-grid:not(.index-publication-grid) .index-publication-item .publication-image {
+        width: 84px;
+        height: 56px;
+        padding: 0;
+        margin-top: 4px;
+        flex-shrink: 0;
+        object-fit: contain;
+    }
+    .publication-grid:not(.index-publication-grid) .index-publication-item .publication-content-div {
+        width: auto;
+        flex: 1;
+        margin-left: 0;
+        padding: 0;
+    }
+}
