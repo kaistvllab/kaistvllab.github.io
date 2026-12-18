@@ -59,4 +59,14 @@
     <script>
         const keepAuthorNamesTogether = (authors) =>
             authors.split(', ').map((name) => `<span class="author-name">${name}</span>`).join(', ');
+
+        // Venue text: each venue (separated by ";") goes on its own line, and an award or
+        // presentation type becomes a small badge on the line of the venue it belongs to.
+        // In the data a badge is written as <font color=red><b>Oral Presentation</b></font>.
+        const venueWithBadges = (venue) =>
+            venue.split(';').map((part) => {
+                const html = part.trim().replace(/\s*<font color=red>\s*<b>(.*?)<\/b>\s*<\/font>/gi,
+                    (_, label) => ` <span class="pub-badge">${label.replace(/ Presentation$/i, '')}</span>`);
+                return `<span class="venue-line">${html}</span>`;
+            }).join('');
     </script>

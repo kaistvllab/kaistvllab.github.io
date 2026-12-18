@@ -267,7 +267,7 @@
 }
 
 .publication-grid .index-publication-item .publication-content-div .publication-title {
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .publication-grid .index-publication-item .publication-content-div .publication-author {
@@ -294,7 +294,8 @@
     }
     .publication-grid:not(.index-publication-grid) .index-publication-item .publication-image {
         width: 220px;
-        height: 136px;
+        height: auto;
+        max-height: 136px;
         flex-shrink: 0;
         object-fit: contain;
     }
@@ -305,31 +306,92 @@
     }
 }
 
-/* Phones keep the thumbnail beside the text instead of above it */
+/* Phones: thumbnail and title share the first row, and the authors, venue and links
+   use the full width below, so that author names do not stack one per line */
 @media screen and (max-width: 450px) {
     .publication-grid:not(.index-publication-grid) .index-publication-item {
-        display: flex;
-        align-items: flex-start;
-        gap: 12px;
+        display: grid;
+        grid-template-columns: 104px 1fr;
+        column-gap: 12px;
+        row-gap: 3px;
+        align-items: center;
         margin: 8px 0;
     }
     .publication-grid:not(.index-publication-grid) .index-publication-item .publication-image {
-        width: 84px;
-        height: 56px;
+        width: 104px;
+        height: 68px;
         padding: 0;
-        margin-top: 4px;
-        flex-shrink: 0;
         object-fit: contain;
     }
     .publication-grid:not(.index-publication-grid) .index-publication-item .publication-content-div {
-        width: auto;
-        flex: 1;
-        margin-left: 0;
-        padding: 0;
+        display: contents;
+    }
+    .publication-grid:not(.index-publication-grid) .index-publication-item .publication-author,
+    .publication-grid:not(.index-publication-grid) .index-publication-item .publication-conference,
+    .publication-grid:not(.index-publication-grid) .index-publication-item .publication-links {
+        grid-column: 1 / -1;
+    }
+    .publication-grid:not(.index-publication-grid) .index-publication-item .publication-author {
+        margin-top: 6px;
+    }
+    .publication-grid:not(.index-publication-grid) .index-publication-item .publication-links {
+        margin-top: 0;
     }
 }
 
 /* A line break in the author list falls between names, never inside one */
 .publication-author .author-name {
     white-space: nowrap;
+}
+
+/* Authors and venue use the same size and weight, and a gap separates the two */
+.publication-grid .index-publication-item .publication-content-div .publication-author,
+.publication-grid .index-publication-item .publication-content-div .publication-conference {
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.publication-grid .index-publication-item .publication-content-div .publication-conference {
+    margin-top: 10px;
+}
+
+.publication-grid .index-publication-item .publication-content-div .publication-links {
+    margin-top: 4px;
+}
+
+/* Publications page: items are separated by a horizontal line instead of a box */
+.publication-grid:not(.index-publication-grid) .index-publication-item {
+    border: none;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+    border-radius: 0;
+    margin: 0;
+    padding: 28px 0;
+}
+
+.publication-grid:not(.index-publication-grid) .index-publication-item:last-child {
+    border-bottom: none;
+}
+
+/* Badge for an award or presentation type (Oral, Spotlight, ...) next to the venue */
+.publication-conference .pub-badge {
+    display: inline-block;
+    margin-left: 4px;
+    padding: 1px 8px;
+    border-radius: 10px;
+    background: #fdecea;
+    color: #c0392b;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 18px;
+    white-space: nowrap;
+    vertical-align: 1px;
+}
+
+/* Each venue is on its own line */
+.publication-conference .venue-line {
+    display: block;
+}
+
+.publication-conference .venue-line + .venue-line {
+    margin-top: 3px;
 }

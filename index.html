@@ -136,7 +136,9 @@ permalink: /
                 }
                 // Publication carousel: two publications per slide, moves to the next slide every few seconds.
                 // The automatic movement stops while the mouse or the keyboard focus is on the carousel.
-                const buildPublicationCarousel = (track, items, perSlide = 2, intervalMs = 6000) => {
+                const buildPublicationCarousel = (track, items, intervalMs = 6000) => {
+                    // Phones show one publication per slide, because two stacked cards are taller than the screen
+                    const perSlide = window.matchMedia('(max-width: 600px)').matches ? 1 : 2;
                     let html = '';
                     for (let i = 0; i < items.length; i += perSlide)
                         html += `<div class="pub-slide">${ items.slice(i, i + perSlide).join('') }</div>`;
@@ -208,7 +210,7 @@ permalink: /
                             `<div class="publication-date">${ data.date }</div>` +
                             `<div class="publication-title">${ marked(data.title) }</div>` +
                             `<div class="publication-author">${ marked(keepAuthorNamesTogether(data.authors)) }</div>` +
-                            `<div class="publication-conference">${ marked(data.venue) }</div>` +
+                            `<div class="publication-conference">${ marked(venueWithBadges(data.venue)) }</div>` +
                             '<div class="publication-links">' + publicationLinkString + '</div>' +
                             '</div>' +
                             '</div>');
