@@ -79,7 +79,12 @@ permalink: /
             </div>
             <div style="height: 20px;"></div>
             <div class="index-main-header" onclick="location.href = '/publications/'">Latest Publications <i class='menu-icon' data-feather="chevron-right"></i></div>
-            <div class="publication-grid index-publication-grid" id="publication-grid">
+            <div class="pub-carousel" id="pub-carousel">
+                <div class="publication-grid index-publication-grid pub-carousel-track" id="publication-grid" tabindex="0" aria-label="Latest publications">
+                </div>
+                <button class="pub-carousel-arrow prev" id="pub-carousel-prev" aria-label="Previous publications"><i data-feather="chevron-left"></i></button>
+                <button class="pub-carousel-arrow next" id="pub-carousel-next" aria-label="Next publications"><i data-feather="chevron-right"></i></button>
+                <div class="pub-carousel-dots" id="pub-carousel-dots"></div>
             </div>
             <div style="height: 6px;"></div>
             <!-- <div class="index-main-header" onclick="location.href = '/projects/'" style="margin-bottom: -15px;">Current Projects <i class='menu-icon' data-feather="chevron-right"></i></div>
@@ -129,6 +134,40 @@ permalink: /
                             "</div>"
                     })
                 }
+                // Publication carousel: two publications per slide, moves to the next slide every few seconds.
+                // The automatic movement stops while the mouse or the keyboard focus is on the carousel.
+                const buildPublicationCarousel = (track, items, perSlide = 2, intervalMs = 6000) => {
+                    let html = '';
+                    for (let i = 0; i < items.length; i += perSlide)
+                        html += `<div class="pub-slide">${ items.slice(i, i + perSlide).join('') }</div>`;
+                    track.innerHTML = html;
+                    const nSlides = Math.ceil(items.length / perSlide);
+                    const dots = document.getElementById('pub-carousel-dots');
+                    dots.innerHTML = '';
+                    let current = 0, paused = false;
+                    const goTo = (i) => {
+                        current = (i + nSlides) % nSlides;
+                        track.scrollTo({ left: current * track.clientWidth, behavior: 'smooth' });
+                    };
+                    for (let i = 0; i < nSlides; i++) {
+                        const dot = document.createElement('button');
+                        dot.className = 'pub-carousel-dot' + (i === 0 ? ' active' : '');
+                        dot.setAttribute('aria-label', `Show publications page ${i + 1}`);
+                        dot.onclick = () => goTo(i);
+                        dots.appendChild(dot);
+                    }
+                    track.addEventListener('scroll', () => {
+                        current = Math.round(track.scrollLeft / track.clientWidth);
+                        [...dots.children].forEach((dot, i) => dot.classList.toggle('active', i === current));
+                    });
+                    document.getElementById('pub-carousel-prev').onclick = () => goTo(current - 1);
+                    document.getElementById('pub-carousel-next').onclick = () => goTo(current + 1);
+                    const carousel = document.getElementById('pub-carousel');
+                    ['mouseenter', 'focusin', 'touchstart'].forEach((ev) => carousel.addEventListener(ev, () => { paused = true; }, { passive: true }));
+                    ['mouseleave', 'focusout'].forEach((ev) => carousel.addEventListener(ev, () => { paused = false; }));
+                    if (nSlides > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+                        setInterval(() => { if (!paused && !document.hidden) goTo(current + 1); }, intervalMs);
+                }
                 // Publication Content Generator
                 const getPublicationInfo = async (n_latest = 3) => {
                     const publicationGrid = document.getElementById('publication-grid');
@@ -137,6 +176,7 @@ permalink: /
                     bibTexData = [];
                     const publicationData = res.data;
                     var mainPageCount = 0;
+                    const publicationItems = [];
                     publicationData.forEach((data, i) => {
                         if (!data.showMainPage) return;
                         if (mainPageCount >= n_latest) return;
@@ -162,17 +202,18 @@ permalink: /
                         if (data.links.hasOwnProperty('bibtex')) publicationLinkString += `| <a onclick=" openBibtexViewer(${bibTexID}); ">bibtex</a> `;
                         publicationLinkString = publicationLinkString.slice(2, publicationLinkString.length)
 
-                        publicationGrid.innerHTML += '<div class="index-publication-item">' +
+                        publicationItems.push('<div class="index-publication-item">' +
                             `<img class="publication-image" src="/content/publications/thumbnail/${ data.image }">` +
                             '<div class="publication-content-div">' +
                             `<div class="publication-date">${ data.date }</div>` +
                             `<div class="publication-title">${ marked(data.title) }</div>` +
-                            `<div class="publication-author">${ marked(data.authors) }</div>` +
+                            `<div class="publication-author">${ marked(keepAuthorNamesTogether(data.authors)) }</div>` +
                             `<div class="publication-conference">${ marked(data.venue) }</div>` +
                             '<div class="publication-links">' + publicationLinkString + '</div>' +
                             '</div>' +
-                            '</div>'
+                            '</div>');
                     })
+                    buildPublicationCarousel(publicationGrid, publicationItems);
                 }
                 // Project Content Generator
                 const projectBase = document.getElementById('project-base-grid');

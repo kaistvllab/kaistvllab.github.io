@@ -54,3 +54,9 @@
             else if (t.src.includes('/thumbnail/')) t.src = t.src.replace(/[^/]+$/, 'placeholder.png');
         }, true);
     </script>
+
+    <!-- Wrap each author name so that a line break never falls inside a name -->
+    <script>
+        const keepAuthorNamesTogether = (authors) =>
+            authors.split(', ').map((name) => `<span class="author-name">${name}</span>`).join(', ');
+    </script>

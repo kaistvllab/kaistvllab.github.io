@@ -293,8 +293,8 @@
         gap: 16px;
     }
     .publication-grid:not(.index-publication-grid) .index-publication-item .publication-image {
-        width: 130px;
-        height: 82px;
+        width: 220px;
+        height: 136px;
         flex-shrink: 0;
         object-fit: contain;
     }
@@ -327,4 +327,9 @@
         margin-left: 0;
         padding: 0;
     }
+}
+
+/* A line break in the author list falls between names, never inside one */
+.publication-author .author-name {
+    white-space: nowrap;
 }

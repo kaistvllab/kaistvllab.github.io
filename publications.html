@@ -156,7 +156,7 @@ permalink: /publications/
                             '<div class="publication-content-div">' +
                             `<div class="publication-date">${ data.date }</div>` +
                             `<div class="publication-title">${ marked(data.title) }</div>` +
-                            `<div class="publication-author">${ marked(data.authors) }</div>` +
+                            `<div class="publication-author">${ marked(keepAuthorNamesTogether(data.authors)) }</div>` +
                             `<div class="publication-conference">${ marked(data.venue) }</div>` +
                             '<div class="publication-links">' + publicationLinkString + '</div>' +
                             '</div>' +
