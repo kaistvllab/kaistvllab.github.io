@@ -1,0 +1,104 @@
+[
+{
+    "semester": "Spring 2023",
+    "code": "CS576",
+    "title": "Computer Vision",
+    "titleViewer": "Computer Vision",
+    "webpage": "https://docs.google.com/document/d/1jjAyjiHajQ4-CTGL245yW1Se1qFmY3tSlngDihxiRH4/edit?usp=sharing",
+    "course_id": "CS576-2023S",
+    "md": { "syllabus": true, "schedule": true, "assignment": true, "projects": true, "reading_list": true }
+  },
+  {
+    "semester": "Fall 2022",
+    "code": "CS492I",
+    "title": "Special Topics in Computer Science &lt;Introduction to Deep Learning&gt;",
+    "titleViewer": "Special Topics in Computer Science <Introduction to Deep Learning>",
+    "webpage": "http://docs.google.com/document/d/1-sv772dG8ScoLiBR6BQ8kZf0ioym4fn7r7wpyfEGvao/edit?usp=sharing",
+    "course_id": "CS492I-2022F",
+    "md": { "syllabus": true, "schedule": true, "assignment": true, "projects": true, "reading_list": true }
+  },
+  {
+    "semester": "Spring 2022",
+    "code": "CS576",
+    "title": "Computer Vision",
+    "titleViewer": "Computer Vision",
+    "webpage": "http://docs.google.com/document/d/1IbCRW5ztZb2FH58Gt1x7P4AmbrkgV5EXmhlxDZh_pV8/edit?usp=sharing",
+    "course_id": "CS576-2022S",
+    "md": { "syllabus": true, "schedule": true, "assignment": true, "projects": true, "reading_list": true }
+  },
+  {
+    "semester": "Fall 2021",
+    "code": "CS492I",
+    "title": "Special Topics in Computer Science &lt;Introduction to Deep Learning&gt;",
+    "titleViewer": "Special Topics in Computer Science <Introduction to Deep Learning>",
+    "webpage": "https://docs.google.com/document/d/1Alxi1nFm_Y__2Fw6quT5CEtwC0VGOFOzQw6eqBSz6Z4/edit?usp=sharing",
+    "course_id": "CS492I-2021F",
+    "md": { "syllabus": true, "schedule": true, "assignment": true, "projects": true, "reading_list": true }
+  },
+  {
+    "semester": "Spring 2021",
+    "code": "CS966/CS986",
+    "title": "KAIST School of Computing Colloquium",
+    "titleViewer": "KAIST School of Computing Colloquium",
+    "webpage": "https://cs.kaist.ac.kr/colloquium/",
+    "course_id": "CS966-2021S",
+    "md": { "syllabus": true, "schedule": true, "assignment": true, "projects": true, "reading_list": true },
+    "more_info": "co-organized with Prof. [Daehyung Park](https://www.daehyungpark.com/)"
+  },
+  {
+    "semester": "Spring 2021",
+    "code": "CS576",
+    "title": "Computer Vision",
+    "titleViewer": "Computer Vision",
+    "webpage": "https://docs.google.com/document/d/1d01OKytyQ_zjV-Rxi97q7KwusVXQrz4Wvtx6ysc1AC8/edit?usp=sharing",
+    "course_id": "CS576-2021S",
+    "md": { "syllabus": true, "schedule": true, "assignment": true, "projects": true, "reading_list": true }
+  },
+  {
+    "semester": "Spring 2021",
+    "code": "CS492I",
+    "title": "Special Topics in Computer Science &lt;Deep Learning for Real-world Problems&gt;",
+    "titleViewer": "Special Topics in Computer Science &lt;Deep Learning for Real-world Problems&gt;",
+    "webpage": "https://docs.google.com/document/d/1SC3-pOZMqrObRbWusZCag9XYHHbKQ1gQQ1bEF_OOxbY/edit?usp=sharing",
+    "course_id": "CS492I-2021S",
+    "md": { "syllabus": true, "schedule": true, "assignment": true, "projects": true, "reading_list": true }
+  },
+  {
+    "semester": "Fall 2020",
+    "code": "CS470",
+    "title": "Introduction to Artificial Intelligence",
+    "titleViewer": "Introduction to Artificial Intelligence",
+    "webpage": "https://docs.google.com/document/d/1RGH5LqLvPuVt0mMciJWOg6iwQU00YcCTi8ER2JAZgmk/edit?usp=sharing",
+    "course_id": "CS470-2020F",
+    "md": { "syllabus": true, "schedule": true, "assignment": true, "projects": true, "reading_list": true },
+    "more_info": "co-organized with Prof. [Alice Oh](https://aliceoh9.github.io/)"
+  },
+  {
+    "semester": "Spring 2020",
+    "code": "CS576",
+    "title": "Computer Vision",
+    "titleViewer": "Computer Vision",
+    "course_id": "CS576-2020S",
+    "webpage": "https://docs.google.com/document/d/1RGH5LqLvPuVt0mMciJWOg6iwQU00YcCTi8ER2JAZgmk/edit?usp=sharing",
+    "md": { "syllabus": true, "schedule": true, "assignment": true, "projects": true, "reading_list": true }
+  },
+  {
+    "semester": "Spring 2020",
+    "code": "CS492H",
+    "title": "Special Topics in Computer Science &lt;Deep Learning for Real-world Problems&gt;",
+    "titleViewer": "Special Topics in Computer Science &lt;Deep Learning for Real-world Problems&gt;",
+    "course_id": "CS492H-2020S",
+    "webpage": "https://docs.google.com/document/d/13xo4MxurLpvwnlSXm88g85iZbcHSw1V3DI0hbY_irpI/edit?usp=sharing",
+    "md": { "syllabus": true, "schedule": true, "assignment": true, "projects": true, "reading_list": true },
+    "more_info": "co-organized with Prof. [Alice Oh](https://aliceoh9.github.io/)"
+  },
+  {
+    "semester": "Fall 2019",
+    "code": "CS470",
+    "title": "Introduction to Artificial Intelligence",
+    "titleViewer": "Introduction to Artificial Intelligence",
+    "course_id": "CS470-2019F",
+    "webpage": "https://docs.google.com/document/d/1m2aiNjfdNlcsKFSXW38VqIX_1ZXnIQleTUNen265z1o/edit?usp=sharing",
+    "md": { "syllabus": true, "schedule": true, "assignment": true, "projects": true, "reading_list": true }
+  }
+]

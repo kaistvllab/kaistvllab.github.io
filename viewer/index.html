@@ -1,0 +1,96 @@
+---
+permalink: /viewer/
+---
+<!DOCTYPE html>
+<html lang="ko">
+<link rel="stylesheet" href="/css/publications.css">
+<link rel="stylesheet" href="/css/members.css">
+<link rel="stylesheet" href="/css/project.css">
+<link rel="stylesheet" href="/css/viewer.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<head>
+    {% include head.html %}
+    <title>Viewer</title>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+</head>
+<body>
+    {% include header.html %}
+    <div class="index-main-body">
+        <div class="index-main-body-padding">
+            <div style="height: 85px;"></div>
+            <div class="project-head">
+                <div class="type" id="viewer-type"></div>
+                <div class="index-main-title" id="viewer-title">Loading...</div>
+                <div id="viewer-extra"></div>
+            </div>
+            <div style="height: 20px;"></div>
+            <div class="MdViewerWrapper"><div class="MdViewer" id="viewer-body"></div></div>
+            <div style="height: 75px;"></div>
+        </div>
+    </div>
+    <script>
+        // Usage: /viewer/?type=project&id=<publication_id>  or  /viewer/?type=news&id=<news id>
+        const params = new URLSearchParams(location.search);
+        const type = params.get('type');
+        const id = (params.get('id') || '').replace(/[^\w.\-]/g, '');
+
+        // Render markdown. Math ($...$ and $$...$$) is taken out first so that marked does not alter it.
+        const renderMarkdown = (md) => {
+            const math = [];
+            const keep = (display) => (_, tex) => { math.push({ tex, display }); return `@@MATH${math.length - 1}@@`; };
+            md = md.replace(/\$\$([\s\S]+?)\$\$/g, keep(true)).replace(/\$([^\$\n]+?)\$/g, keep(false));
+            return marked(md).replace(/@@MATH(\d+)@@/g, (_, i) =>
+                katex.renderToString(math[i].tex, { displayMode: math[i].display, throwOnError: false }));
+        };
+
+        const findMember = (memberId, data) => {
+            let found = null;
+            Object.values(data).forEach((group) => group.forEach((m) => { if (m.id === memberId) found = m; }));
+            return found || { imgHorizontallyLong: false, img: '404', prefix: '', firstName: 'Unknown', lastName: 'Member', id: '' };
+        };
+
+        const showProject = async () => {
+            const [projects, members] = await Promise.all([
+                axios.get('/content/projects/index.json'), axios.get('/content/members/index.json') ]);
+            const project = projects.data.find((p) => p.publication_id === id) || { title: 'Load Failed', member_id: [] };
+            document.getElementById('viewer-type').innerText = 'Project';
+            document.getElementById('viewer-title').innerText = project.title;
+            document.title = project.title;
+            let html = '<div class="member-icon"><i class="members-info-icon circle" data-feather="users"></i></div>';
+            project.member_id.forEach((memberId) => {
+                const m = findMember(memberId, members.data);
+                const cls = m.imgHorizontallyLong ? 'members-image horizontally-long' : 'members-image';
+                html += `<div class='member-item'><div class='member-avatar' onclick="location.href='/members/#${m.id}'">` +
+                    `<div class="members-photo"><img class="${cls}" src="/content/members/profile-image/${m.img}"></div>` +
+                    `<span class='tooltip'>${(m.prefix || '') + m.firstName + ' ' + m.lastName}</span></div></div>`;
+            });
+            document.getElementById('viewer-extra').innerHTML = `<div class="project-item"><div class="project-members">${html}</div></div>`;
+            return `/content/projects/md/${id}.md`;
+        };
+
+        const showNews = async () => {
+            const news = await axios.get('/content/news/index.json');
+            const item = news.data.find((n) => n.news_page.type === 'data' && n.news_page.data === id)
+                || { title: 'Load Failed', tag: 'An Error has Occured', tagColor: '#dc1616', dateTime: 'Error' };
+            document.getElementById('viewer-type').innerHTML = `News <span class="news-date">&nbsp;${item.dateTime}</span>`;
+            document.getElementById('viewer-title').innerText = item.title;
+            document.title = item.title;
+            if (item.tag !== undefined) document.getElementById('viewer-extra').innerHTML =
+                `<div class="news-tag-container"><div class="news-tag" style="background-color: ${item.tagColor || '#dc1616'}">${item.tag}</div></div>`;
+            return `/content/news/md/${id}.md`;
+        };
+
+        (async () => {
+            if (type !== 'project' && type !== 'news') throw new Error('Unknown page type');
+            const mdPath = await (type === 'project' ? showProject() : showNews());
+            const md = await axios.get(mdPath, { responseType: 'text', transformResponse: [(d) => d] });
+            document.getElementById('viewer-body').innerHTML = renderMarkdown(md.data);
+            feather.replace({ 'stroke-width': 1.5 });
+        })().catch((err) => {
+            document.getElementById('viewer-title').innerText = 'Page Not Found';
+            console.log(err);
+        });
+    </script>
+    {% include footer.html %}
+</body>
+</html>

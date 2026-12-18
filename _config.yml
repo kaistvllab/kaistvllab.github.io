@@ -1,0 +1,7 @@
+title: VL KAIST
+url: https://vllab.kaist.ac.kr
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

@@ -1,0 +1,147 @@
+---
+permalink: /projects/
+---
+<!DOCTYPE html>
+<html lang="ko">
+<link rel="stylesheet" href="/css/publications.css">
+<link rel="stylesheet" href="/css/members.css">
+<link rel="stylesheet" href="/css/project.css">
+<!-- Header -->
+<head>
+    {% include head.html %}
+    <title>Projects</title>
+</head>
+<body>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js/dist/fuse.js"></script>
+{% include header.html %}
+<!-- header placeholder -->
+<div class="index-main-body">
+    <div class="index-main-body-padding">
+        <div style="height: 70px;"></div>
+        <div class="index-main-title">Projects</div>
+        <div class="publication-search-bar">
+            <i class='publication-search-icon' data-feather="search"></i>
+            <input id="publication-search" type="text" class="publication-search" placeholder="Search Projects"/>
+        </div>
+        <!--<div style="height: 15px;"></div>-->
+        <div id="publication-base-grid">
+            <div class="publication-date-header">2021</div>
+            <div class="index-news-grid-2021" id="news-grid-2021">
+            </div>
+        </div>
+        <script>
+            // Event Listener for Search
+            const searchBar = document.getElementById('publication-search');
+            const searchHandler = (e) => {
+                console.log(e.target.value);
+                searchItem(e.target.value);
+            }
+            searchBar.addEventListener('input', searchHandler);
+
+            const projectBase = document.getElementById('publication-base-grid');
+            let projectData = []; let userData = [];
+            const fuseOptions = {
+                keys: ['title', 'summary', 'date', 'searchableUserString']
+            }
+            let fuse = new Fuse(projectData, fuseOptions);
+            let displayData = [];
+
+            const searchItem = (item) => {
+                if (item === '') { displayData = projectData; }
+                else { displayData = fuse.search(item); }
+                console.log('Found Items:', displayData.length);
+                // console.log(displayData);
+                updateProjectList(displayData, userData);
+            }
+
+            const updateProjectList = (data, user) => {
+                let foundYears = [];
+                projectBase.innerHTML = '<div class="project-grid" id="publication-grid">';
+                data.forEach((dt, i) => {
+                    let data = {};
+                    if (dt.hasOwnProperty('item')) data = dt.item;
+                    else data = dt;
+
+		    // if (!data.isCurrent) return;
+		    if (data.isPublication) return;
+
+                    const link = ((type, payload) => {
+                        switch(type) {
+                            case 'link': return payload;
+                            case 'data': return `/viewer/?type=project&id=${payload}`;
+                            default: return payload;
+                        }
+                    })(data.project_page.type, data.project_page.data);
+
+                    const members = ((memberArray, memberData) => {
+                        let HTML = '<div class="member-icon"><i class="members-info-icon circle" data-feather="users"></i></div>';
+                        const findMember = (id, data) => {
+                            console.log(data);
+                            let foundMemberObj = null;
+                            data.faculty.forEach((member) => { if (member.id === id) foundMemberObj=member; });
+                            data.gradStudentsAndResearchers.forEach((member) => { if (member.id === id) foundMemberObj=member;  });
+                            data.interns.forEach((member) => { if (member.id === id) foundMemberObj=member;  });
+                            data.alumni.forEach((member) => { if (member.id === id) foundMemberObj=member;  });
+                            data.pastInterns.forEach((member) => { if (member.id === id) foundMemberObj=member;  });
+                            return foundMemberObj;
+                        }
+                        memberArray.forEach((member, i) => {
+                            const memberObj = findMember(member, memberData);
+                            let avatar;
+                            if (memberObj.imgHorizontallyLong) avatar = `<div class="members-photo"><img class="members-image horizontally-long" src="/content/members/profile-image/${ memberObj.img }"></div>`;
+                            else avatar= `<div class="members-photo"><img class="members-image" src="/content/members/profile-image/${ memberObj.img }"></div>`;
+
+                            HTML += `<div class='member-item'>`+
+                            `<div class='member-avatar' onclick="location.href='/members/#${memberObj.id}'">${avatar}<span class='tooltip'>${ memberObj.prefix + memberObj.firstName + ' ' + memberObj.lastName }</span></div>`+
+                            `</div>`;
+                        })
+                        return HTML;
+                    })(data.member_id, user);
+                    projectBase.innerHTML +=
+                        "<div class='project-item'>"+
+                        "<div class='publication-content-div'>"+
+                        `<div class='news-item-date'> ${ data.date } </div>` +
+                        `<div class='news-item-title' onclick='location.href = "${link}"'>${data.title}</div>` +
+                        `<div class='news-item-content'>${ marked(data.summary) }</div>` +
+                        `<div class='project-members'>${ members }</div>`+
+                        "</div>" +
+                        "</div>"
+                })
+                projectBase.innerHTML += '</div>';
+
+                feather.replace({ 'stroke-width': 1.5 });
+            }
+
+            updateProjectList(projectData, userData);
+
+            const getData = async () => {
+                const asyncAPICalls = [
+                    axios.get('/content/members/index.json'),
+                    axios.get('/content/projects/index.json'),
+                ];
+                let userDataData, projectDataData;
+                [userDataData, projectDataData] = await Promise.all(asyncAPICalls);
+                userData = userDataData.data; projectData = projectDataData.data;
+                console.log(projectData);
+                projectData.forEach((data) => {
+                   let searchableUserString = '';
+                   data.member_id.forEach((member) => {
+                       searchableUserString += member + ' ';
+                   })
+                    data.searchableUserString = searchableUserString;
+                });
+                fuse = new Fuse(projectData, fuseOptions);
+                updateProjectList(projectData, userData);
+            }
+            getData();
+            // const popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'));
+            // const popoverList = popoverTriggerList.map((popoverTriggerEl)=>{
+            //     return new bootstrap.Popover(popoverTriggerEl);
+            // });
+        </script>
+        <div style="height: 30px;"></div>
+    </div>
+</div>
+{% include footer.html %}
+</body>
+</html>

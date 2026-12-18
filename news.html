@@ -1,0 +1,115 @@
+---
+permalink: /news/
+---
+<!DOCTYPE html>
+<html lang="ko">
+    <!-- Header -->
+    <head>
+        {% include head.html %}
+        <link rel="stylesheet" href="/css/news.css">
+        <link rel="stylesheet" href="/css/publications.css">
+        <title>News</title>
+    </head>
+    <body>
+    <script src="https://cdn.jsdelivr.net/npm/fuse.js/dist/fuse.js"></script>
+
+    {% include header.html %}
+        <!-- header placeholder -->
+        <div class="index-main-body">
+            <div class="index-main-body-padding">
+                <div style="height: 70px;"></div>
+                <div class="index-main-title">News</div>
+                <div class="publication-search-bar">
+                    <i class='publication-search-icon' data-feather="search"></i>
+                    <input id="publication-search" type="text" class="publication-search" placeholder="Search News"/>
+                </div>
+                <div style="height: 15px;"></div>
+                <div class="index-news-grid" id="news-grid"></div>
+                <script>
+                    // News Content Generator
+                    // @TODO: change the object to JSON
+                    const newsGrid = document.getElementById('news-grid');
+                    let newsData = [];
+
+                    // Search
+                    const fuseOptions = {
+                        keys: ['tag', 'dateTime', 'title', 'summary']
+                    }
+                    let fuse = new Fuse(newsData, fuseOptions);
+                    let displayData = [];
+                    const searchItem = (item) => {
+                        if (item === '') {
+                            displayData = newsData;
+                            updateNewsList(displayData, false);
+                        }
+                        else {
+                            displayData = fuse.search(item);
+                            updateNewsList(displayData, true);
+                        }
+                        console.log('Found Items:', displayData.length);
+                        // console.log(displayData);
+
+                    }
+                    const searchBar = document.getElementById('publication-search');
+                    const searchHandler = (e) => {
+                        console.log(e.target.value);
+                        searchItem(e.target.value);
+                    }
+                    searchBar.addEventListener('input', searchHandler);
+
+                    const updateNewsList = (dt, search) => {
+                        newsGrid.innerHTML = "";
+                        console.log(dt)
+                        dt.forEach((dataPackage, i) => {
+                            let data = {}
+                            if (search) data = dataPackage.item;
+                            else data = dataPackage;
+
+                            const link = ((type, payload) => {
+			    switch(type) {
+			            case 'none': return '/news/';
+                                    case 'link': return payload;
+                                    case 'data': return `/viewer/?type=news&id=${payload}`;
+                                    default: return payload;
+                                }
+                            })(data.news_page.type, data.news_page.data);
+
+                            const tag = (( tag, color ) => {
+                                if (tag === undefined) return '';
+                                else {
+                                    return `<div class="news-tag-container"><div class="news-tag" style="background-color: ${ (color) ? color : '#dc1616' }">${ tag }</div></div>`;
+                                }
+                            })(data.tag, data.tagColor)
+
+                            console.log(tag);
+
+                            newsGrid.innerHTML +=
+                                "<div class='index-news-item'>"+ tag +
+                                "<div class='news-item-date'>" + data.dateTime + "</div>" +
+                                "<div class='news-item-title' onclick='location.href =  \" " + link + " \" '>" + data.title + "</div>" +
+                                "<div class='news-item-content'>" + marked(data.summary) + "</div>" +
+                                "</div>"
+                        })
+                    }
+
+                    updateNewsList(newsData, false);
+
+                    axios.get('/content/news/index.json').then((res) => {
+                        console.log(res);
+                        newsData = res.data;
+                        fuse = new Fuse(newsData, fuseOptions);
+                        updateNewsList(newsData, false);
+                    }).catch((err) => {
+                        console.error(err);
+                        alert(`[ERROR]\nFailed to GET / PARSE News Data. Please Contact Administrator.\nDetails: ${err}`);
+                    });
+
+                    feather.replace({ 'stroke-width': 1.5 });
+
+                </script>
+                <div style="height: 30px;"></div>
+            </div>
+        </div>
+        {% include footer.html %}
+    </body>
+</html>

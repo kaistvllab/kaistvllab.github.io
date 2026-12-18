@@ -1,0 +1,189 @@
+---
+permalink: /publications/
+---
+<!DOCTYPE html>
+<html lang="ko">
+<link rel="stylesheet" href="/css/publications.css">
+<!-- Header -->
+
+<head>
+    {% include head.html %}
+    <title>Publications</title>
+</head>
+
+<body>
+    <script src="https://cdn.jsdelivr.net/npm/fuse.js/dist/fuse.js"></script>
+    {% include header.html %}
+    <!-- header placeholder -->
+    <div id="bibtexViewerbg" onClick="closeBibtexViewer()">
+        <div id="bibtexViewer" onClick="event.stopPropagation(); copyAndCloseViewer();">
+            <div id="bibtexViewerHeader">
+                <div class="title">BibTex Viewer</div>
+                <div class="icon" onclick="event.stopPropagation(); closeBibtexViewer()"><i class='modal-icon' data-feather="x"></i></div>
+            </div>
+            <div id="bibtexViewerBody"></div>
+            <div id="bibtexViewerClickContainer">
+                <div id="bibtexViewerClick">Click anywhere to copy</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Bibtex viewer
+        const mv = document.getElementById('bibtexViewer');
+        const content = document.getElementById('bibtexViewerBody');
+        const cont = document.getElementById('bibtexViewerClick');
+        let isModalOpen = false;
+
+        const bibTexViewer = document.getElementById('bibtexViewerbg');
+        const bibTexContent = document.getElementById('bibtexViewerBody');
+        const openBibtexViewer = (id) => {
+            bibTexViewer.classList.add('showModal');
+            bibTexContent.innerText = bibTexData[id];
+            isModalOpen = true;
+        }
+        const closeBibtexViewer = () => {
+            bibTexViewer.classList.remove('showModal');
+            isModalOpen = false;
+        };
+        mv.addEventListener("mouseenter", (e) => {
+            cont.classList.add('appear');
+        }, false);
+        mv.addEventListener("mouseleave", (e) => {
+            cont.classList.remove('appear');
+        }, false);
+        const copyAndCloseViewer = () => {
+            cont.classList.add('copied');
+            cont.innerText = "Copied to Clipboard! ✓";
+            navigator.clipboard.writeText(content.innerText);
+            setTimeout(() => {
+                closeBibtexViewer();
+                cont.innerText = "Click anywhere to copy";
+                cont.classList.remove('copied');
+            }, 1300);
+        }
+        // Event listener for modal
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && isModalOpen) closeBibtexViewer();
+        })
+    </script>
+    <div class="index-main-body">
+        <div class="index-main-body-padding">
+            <div style="height: 70px;"></div>
+            <div class="index-main-title">Publications</div>
+            <div class="publication-search-bar">
+                <i class='publication-search-icon' data-feather="search"></i>
+                <input id="publication-search" type="text" class="publication-search" placeholder="Search Publications" />
+            </div>
+            <!--<div style="height: 15px;"></div>-->
+            <div id="publication-base-grid">
+                <div class="publication-date-header">2021</div>
+                <div class="index-news-grid-2021" id="news-grid-2021">
+                </div>
+            </div>
+            <script>
+                // Event Listener for Search
+                const searchBar = document.getElementById('publication-search');
+                const searchHandler = (e) => {
+                    console.log(e.target.value);
+                    searchItem(e.target.value);
+                }
+                searchBar.addEventListener('input', searchHandler);
+
+                const publicationBase = document.getElementById('publication-base-grid');
+                let publicationData = [];
+                let bibTexData = [];
+
+                const fuseOptions = {
+                    keys: ['title', 'authors', 'venue', 'date', 'id']
+                }
+                let fuse = new Fuse(publicationData, fuseOptions);
+                let displayData = [];
+                const searchItem = (item) => {
+                    if (item === '') {
+                        displayData = publicationData;
+                    } else {
+                        displayData = fuse.search(item);
+                    }
+                    console.log('Found Items:', displayData.length);
+                    // console.log(displayData);
+                    updatePublicationList(displayData);
+                }
+
+                const updatePublicationList = (data) => {
+                    bibTexData = [];
+                    let foundYears = [];
+                    let publicationGrid = {};
+                    publicationBase.innerHTML = '';
+                    data.forEach((dt, i) => {
+                        let data = {};
+                        if (dt.hasOwnProperty('item')) data = dt.item;
+                        else data = dt;
+                        const year = data.uploadDate.substr(0, 4);
+                        // console.log(data);
+                        if (!(foundYears.includes(year))) {
+                            foundYears.push(year);
+                            publicationBase.innerHTML += `<div class="publication-date-header">${year}</div>` +
+                                `<div class="publication-grid" id="publication-grid-${year}">`;
+
+                            publicationGrid[year] = document.getElementById(`publication-grid-${year}`);
+                        }
+
+                        bibTexData.push(data.links.bibtex);
+                        const bibTexID = bibTexData.length - 1;
+
+                        var publicationLinkString = '';
+                        if (data.links.hasOwnProperty('project')) {
+                            const link = ((type, payload) => {
+                                switch (type) {
+                                    case 'link':
+                                        return payload;
+                                    case 'data':
+                                        return `/viewer/?type=project&id=${payload}`;
+                                    default:
+                                        return payload;
+                                }
+                            })(data.links.project.type, data.links.project.data);
+                            publicationLinkString += `| <a href="${ link }">project page</a> `;
+                        }
+                        if (data.links.hasOwnProperty('paper')) publicationLinkString += `| <a href="${ data.links.paper }">paper</a> `;
+                        if (data.links.hasOwnProperty('code')) publicationLinkString += `| <a href="${ data.links.code }">code</a> `;
+                        if (data.links.hasOwnProperty('bibtex')) publicationLinkString += `| <a onclick=" openBibtexViewer(${bibTexID}); ">bibtex</a> `;
+                        publicationLinkString = publicationLinkString.slice(2, publicationLinkString.length)
+
+                        publicationGrid[year].innerHTML += '<div class="index-publication-item">' +
+                            `<img class="publication-image" src="/content/publications/thumbnail/${ data.image }">` +
+                            '<div class="publication-content-div">' +
+                            `<div class="publication-date">${ data.date }</div>` +
+                            `<div class="publication-title">${ marked(data.title) }</div>` +
+                            `<div class="publication-author">${ marked(data.authors) }</div>` +
+                            `<div class="publication-conference">${ marked(data.venue) }</div>` +
+                            '<div class="publication-links">' + publicationLinkString + '</div>' +
+                            '</div>' +
+                            '</div>'
+                    });
+                }
+
+                updatePublicationList(publicationData);
+                axios.get('/content/publications/index.json')
+                    .then((res) => {
+                        console.log(res);
+                        publicationData = res.data;
+                        fuse = new Fuse(publicationData, fuseOptions);
+                        updatePublicationList(publicationData);
+                    })
+                    .catch((err) => {
+                        console.error(err);
+                        alert(`[ERROR]\nFailed to GET / PARSE Member Data. Please Contact Administrator.\nDetails: ${err}`);
+                    });
+                feather.replace({
+                    'stroke-width': 1.5
+                });
+            </script>
+            <div style="height: 30px;"></div>
+        </div>
+    </div>
+    {% include footer.html %}
+</body>
+
+</html>

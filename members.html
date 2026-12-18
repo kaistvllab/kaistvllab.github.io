@@ -1,0 +1,201 @@
+---
+permalink: /members/
+---
+<!DOCTYPE html>
+<html lang="ko">
+<link rel="stylesheet" href="/css/members.css">
+<!-- Header -->
+<head>
+    {% include head.html %}
+    <title>Members</title>
+</head>
+<body>
+{% include header.html %}
+<!-- header placeholder -->
+<div class="index-main-body">
+    <div class="index-main-body-padding">
+        <div style="height: 70px;"></div>
+        <div class="index-main-title">Members</div>
+        <div style="height: 5px;"></div>
+        <div id="members-base-grid">
+
+            <div class="members-title">Faculty</div>
+            <div class="members-container" id="faculty"></div>
+            <div class="members-title">Graduate Students and Researchers</div>
+            <div class="members-container" id="grad-students-and-researchers"></div>
+            <div class="members-title">Interns</div>
+            <div class="members-container" id="interns"></div>
+            <div class="members-title">Alumni</div>
+            <div class="members-container" id="alumni"></div>
+            <div class="members-title">Past Interns</div>
+            <div class="members-container" id="past-interns"></div>
+            <div class="members-title">Visitors</div>
+            <div class="members-container" id="visitors"></div>
+
+        </div>
+        <script>
+            const data = {};
+            const faculty = document.getElementById('faculty');
+            const gradStudentsAndResearchers = document.getElementById('grad-students-and-researchers');
+            const interns = document.getElementById('interns');
+            const alumni = document.getElementById('alumni');
+            const pastInterns = document.getElementById('past-interns');
+            const visitors = document.getElementById('visitors');
+
+            marked.setOptions({
+                renderer: new marked.Renderer(),
+                gfm: true,
+                tables: true,
+                breaks: false,
+                pedantic: false,
+                sanitize: false,
+                smartLists: true,
+                smartypants: false,
+                highlight: function(code, lang) {
+                    if (typeof lang === 'undefined') {
+                        return hljs.highlightAuto(code).value;
+                    } else if (lang === 'nohighlight') {
+                        return code;
+                    } else {
+                        return hljs.highlight(lang, code).value;
+                    }
+                },
+                // kaTex: katex
+            });
+
+            axios.get('/content/members/index.json')
+                .then((res) => {
+                    console.log(res);
+                    setPageData(res.data);
+                    const hash = window.location.hash;
+                    if (hash !== '') { // Perform Redirect
+                        const elem = document.getElementById(hash.substr(1));
+                        console.log(hash, elem);
+                        if (elem) { // That tag exists.
+                            console.log('Elem!');
+                            // We must first wait until all images have loaded
+                            const imgs = document.images, len = imgs.length;
+                            let counter = 0;
+
+                            const incrementCounter = () => {
+                                counter ++;
+                                if (counter === len) elem.scrollIntoView({ behavior: "smooth", block: "center" });
+                            }
+
+                            [].forEach.call(imgs, ( img ) => {
+                                if (img.complete) incrementCounter();
+                                else img.addEventListener( 'load', incrementCounter, false );
+                            })
+
+                        }
+                    }
+                })
+                .catch((err) => {
+                    console.error(err);
+                    alert(`[ERROR]\nFailed to GET / PARSE Member Data. Please Contact Administrator.\nDetails: ${err}`);
+                });
+
+            const setPageData = (data) => {
+                const parsed = data;
+
+                let globalOutputHTML = '';
+
+                const mappable = (info, i) => {
+                    // if (i >= 1) return;
+                    console.log(info);
+                    let innerHTML = '<div class="members-item-body" id="'+ info.id +'">';
+		    // Essential Fields
+                    if (info.imgHorizontallyLong) innerHTML += `<div class="members-photo"><img class="members-image horizontally-long" src="/content/members/profile-image/${ info.img }"></div>`;
+                    else innerHTML += `<div class="members-photo"><img class="members-image" src="/content/members/profile-image/${ info.img }"></div>`;
+		    innerHTML += '<div class="members-data">';
+                    innerHTML += `<div class="name"><span class="name-prefix">${ marked(info.prefix) }</span>${ marked(info.firstName) } ${ marked(info.lastName) }</div>`;
+                    
+                    if (info.position) innerHTML += `<div class="position">${ marked(info.position) }</div>`;
+                    if (info.role) innerHTML += `<div class="position">${ marked(info.role) }</div>`;
+                    if (info.area) innerHTML += `<div class="position">${ marked(info.area) }</div>`;
+                    
+                    // Add contact icons below area
+                    if (info.mail || info.webpage) {
+                        innerHTML += `<div class="member-contact-icons">`;
+                        if (info.mail) {
+                            innerHTML += `<a href="mailto:${info.mail}" class="member-contact-icon-link" title="${info.mail}"><i data-feather="mail" class="member-contact-icon"></i></a>`;
+                        }
+                        if (info.webpage) {
+                            // Ensure webpage has protocol
+                            let webpageUrl = info.webpage;
+                            if (!webpageUrl.startsWith('http://') && !webpageUrl.startsWith('https://')) {
+                                webpageUrl = 'https://' + webpageUrl;
+                            }
+                            innerHTML += `<a href="${webpageUrl}" target="_blank" rel="noopener noreferrer" class="member-contact-icon-link" title="${info.webpage}"><i data-feather="home" class="member-contact-icon"></i></a>`;
+                        }
+                        innerHTML += `</div>`;
+                    }
+                    if (info.more_info) innerHTML += `<div class="position">${ marked(info.more_info) }</div>`;
+                    innerHTML += '</div></div><div class="member-spacer"></div>';
+                    globalOutputHTML += innerHTML;
+                }
+
+                // set Faculty Info
+                faculty.innerHTML = "";
+                globalOutputHTML = '';
+                parsed.faculty.map(mappable);
+                faculty.innerHTML = globalOutputHTML;
+
+                // Set PhD Candidate Info
+                gradStudentsAndResearchers.innerHTML = "";
+                globalOutputHTML = '';
+                parsed.gradStudentsAndResearchers.map(mappable);
+                // console.log(globalOutputHTML);
+                gradStudentsAndResearchers.innerHTML = globalOutputHTML;
+
+                // Set Interns Info
+                interns.innerHTML = "";
+                globalOutputHTML = '';
+                parsed.interns.map(mappable);
+                interns.innerHTML = globalOutputHTML;
+
+                // Set Alumni Info
+                alumni.innerHTML = "";
+                globalOutputHTML = '';
+                parsed.alumni.map(mappable);
+                alumni.innerHTML = globalOutputHTML;
+
+                // Set PastInterns Info
+                pastInterns.innerHTML = "";
+                globalOutputHTML = '';
+                parsed.pastInterns.map((info, i) => {
+                    let innerHTML = '<div class="members-item-body" id="'+ info.id +'">';
+                    // No image for past interns, just name and position
+                    innerHTML += '<div class="members-data" style="width: 100%; padding-left: 0;">';
+                    innerHTML += `<div class="name"><span class="name-prefix">${ marked(info.prefix) }</span>${ marked(info.firstName) } ${ marked(info.lastName) }</div>`;
+                    if (info.position) innerHTML += `<div class="position">${ marked(info.position) }</div>`;
+                    innerHTML += '</div></div><div class="member-spacer"></div>';
+                    globalOutputHTML += innerHTML;
+                });
+                pastInterns.innerHTML = globalOutputHTML;
+
+                // Set Visitors Info
+                visitors.innerHTML = "";
+                globalOutputHTML = '';
+                (parsed.visitors || []).map((info, i) => {
+                    let innerHTML = '<div class="members-item-body" id="'+ info.id +'">';
+                    // No image for visitors, just name and position
+                    innerHTML += '<div class="members-data" style="width: 100%; padding-left: 0;">';
+                    innerHTML += `<div class="name"><span class="name-prefix">${ marked(info.prefix) }</span>${ marked(info.firstName) } ${ marked(info.lastName) }</div>`;
+                    if (info.position) innerHTML += `<div class="position">${ marked(info.position) }</div>`;
+                    innerHTML += '</div></div><div class="member-spacer"></div>';
+                    globalOutputHTML += innerHTML;
+                });
+                visitors.innerHTML = globalOutputHTML;
+
+                // Apply icons after set.
+                feather.replace({ 'stroke-width': 1.5});
+            };
+        </script>
+        <div style="height: 30px;"></div>
+    </div>
+</div>
+{% include footer.html %}
+</body>
+</html>
+

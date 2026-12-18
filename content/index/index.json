@@ -1,0 +1,8 @@
+{
+  "about_us_top": "",
+  "about_us_bottom": "Our mission is to build machine learning algorithms that can understand our complex world through the eyes of the computer. We develop algorithms that perceive, understand, and imagine visual representations of the world captured in images, videos, and point clouds. In particular, we focus on the scalability and interpretability of such algorithms such that 1) it can learn a tremendous amount of concepts and tasks with minimum human supervision, and 2) it allows humans to understand how it views the world and interacts with its learning and decision process.",
+  "image": "main_5.jpg",
+  "latest_news" : { "n_latest": 6 },
+  "latest_publications" : { "n_latest": 4 },
+  "current_projects" : { "n_latest": 3 }
+}

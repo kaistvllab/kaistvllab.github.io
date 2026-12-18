@@ -1,0 +1,112 @@
+---
+permalink: /courses/
+---
+<!DOCTYPE html>
+<html lang="ko">
+<link rel="stylesheet" href="/css/publications.css">
+<link rel="stylesheet" href="/css/classes.css">
+<!-- Header -->
+<head>
+    {% include head.html %}
+    <title>Courses</title>
+</head>
+<body>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js/dist/fuse.js"></script>
+{% include header.html %}
+<!-- header placeholder -->
+<div class="index-main-body">
+    <div class="index-main-body-padding">
+        <div style="height: 70px;"></div>
+        <div class="index-main-title">Courses</div>
+        <div class="publication-search-bar">
+            <i class='publication-search-icon' data-feather="search"></i>
+            <input id="publication-search" type="text" class="publication-search" placeholder="Search Courses"/>
+        </div>
+        <div style="margin-bottom: -15px;"></div>
+        <div id="publication-base-grid">
+            <div class="publication-date-header">2021</div>
+            <div class="index-news-grid-2021" id="news-grid-2021">
+        </div>
+        </div>
+        <script>
+            // Event Listener for Search
+            const searchBar = document.getElementById('publication-search');
+            const searchHandler = (e) => {
+                console.log(e.target.value);
+                searchItem(e.target.value);
+            }
+            searchBar.addEventListener('input', searchHandler);
+
+            const publicationBase = document.getElementById('publication-base-grid');
+            let publicationData = [];
+
+            const fuseOptions = {
+                keys: ['title', 'code', 'semester']
+            }
+            let fuse = new Fuse(publicationData, fuseOptions);
+            let displayData = [];
+            const searchItem = (item) => {
+                if (item === '') { displayData = publicationData; }
+                else { displayData = fuse.search(item); }
+                console.log('Found Items:', displayData.length);
+                // console.log(displayData);
+                updateClassList(displayData);
+            }
+
+            const updateClassList = (data) => {
+                let foundYears = [];
+                let publicationGrid = {};
+                publicationBase.innerHTML = '';
+                data.forEach((dt, i) => {
+                    let data = {};
+                    if (dt.hasOwnProperty('item')) data = dt.item;
+                    else data = dt;
+                    const year = data.semester;
+
+                    const courseLink = (() => {
+                        if (dt.webpage) return dt.webpage;
+                        else return '/viewer/course/' + data.course_id;
+                    })()
+
+                    // console.log(data);
+                    if (!(foundYears.includes(year))) {
+                        foundYears.push(year);
+                        publicationBase.innerHTML += `<div class="publication-date-header">${year}</div>`+
+                            `<div class="publication-grid courses-grid" id="publication-grid-${year}">`;
+                        publicationGrid[year] = document.getElementById(`publication-grid-${year}`);
+                    }
+                    publicationGrid[year].innerHTML += '<div class="index-course-item">' +
+                        `<div class="course-data">`+
+                        `<div class="course-title"><div class="course-id" onclick="location.href='${ courseLink }'">${data.code}</div>`+
+                        '</div>'+ `</div>`+
+                        `<div class="course-main-title">${ marked(data.title + (data.more_info ? ` (${data.more_info})` : '') )}</div>`+
+                        // (data.more_info ? `<span class="course-more-info"><i class='more-info-icon' data-feather="info"></i>${ marked(data.more_info) }</span>` : '' ) +
+                        '</div>';
+                })
+                feather.replace({ 'stroke-width': 1.5 });
+            }
+
+            updateClassList(publicationData);
+
+            axios.get('/content/courses/index.json')
+                .then((res) => {
+                    console.log(res);
+                    publicationData = res.data;
+                    fuse = new Fuse(publicationData, fuseOptions);
+                    updateClassList(res.data);
+                })
+                .catch((err) => {
+                    console.log(err);
+                    alert(`[ERROR]\nFailed to GET / PARSE Course Data. Please Contact Administrator.\nDetails: ${err}`);
+                })
+            // const popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'));
+            // const popoverList = popoverTriggerList.map((popoverTriggerEl)=>{
+            //     return new bootstrap.Popover(popoverTriggerEl);
+            // });
+        </script>
+        <div style="height: 30px;"></div>
+    </div>
+</div>
+{% include footer.html %}
+</body>
+</html>

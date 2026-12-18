@@ -1,0 +1,46 @@
+[
+    {
+        "title": "Diffusion and Flow-based Models",
+        "isCurrent": true,
+        "isPublication": false,
+        "date": "2021-",
+        "member_id": ["jaehoon_yoo", "semin_kim", "Yeonwoo_cha", "Chanhyuk_lee"],
+        "publication_id": "diffusion_and_flow-based_models",
+        "summary": "We develop generative models based on diffusion and flow matching, with a focus on efficient sampling, few-step distillation, and extension to diverse modalities including video, language, and structured data.",
+        "project_page": { "type": "data", "data": "diffusion_and_flow-based_models" },
+        "thumbnail": "placeholder.png"
+    },
+    {
+        "title": "Improving Foundation Models",
+        "isCurrent": true,
+        "isPublication": false,
+        "date": "2022-",
+        "member_id": ["jiho_choi", "donggyun_kim", "Chanhyuk_lee", "dong_hoon_lee"],
+        "publication_id": "improving_foundation_models",
+        "summary": "We develop methods for improving foundation models after large-scale pretraining, including inference-time adaptation, post-training model composition, and efficient token compression.",
+        "project_page": { "type": "data", "data": "improving_foundation_models" },
+        "thumbnail": "placeholder.png"
+    },
+    {
+        "title": "Data-Efficient Generalization",
+        "isCurrent": true,
+        "isPublication": false,
+        "date": "2020-",
+        "member_id": ["donggyun_kim", "whie_jung", "semin_kim"],
+        "publication_id": "data-efficient_generalization",
+        "summary": "We study learning systems that generalize from limited supervision to new tasks, concepts, domains, and object compositions, by reusing prior knowledge, structural biases, and a small number of examples.",
+        "project_page": { "type": "data", "data": "data-efficient_generalization" },
+        "thumbnail": "placeholder.png"
+    },
+    {
+      "title": "Geometric Deep Learning",
+      "isCurrent": true,
+      "isPublication": false,
+      "date": "2021-",
+      "member_id": ["jinwoo_kim", "jiyun_park", "nayun_kim", "kyungbin_min"],
+      "publication_id": "geometric_deep_learning",
+      "summary": "In this line of work, we develop general-purpose deep learning algorithms for graphs and structured data based on principles of symmetry and geometry.",
+      "project_page": { "type": "data", "data": "geometric_deep_learning" },
+      "thumbnail": "geometric_deep_learning.png"
+    }
+]

@@ -1,0 +1,294 @@
+---
+permalink: /
+---
+<!DOCTYPE html>
+<html lang="ko">
+<link rel="stylesheet" href="/css/publications.css">
+<link rel="stylesheet" href="/css/project.css">
+<!-- Header -->
+
+<head>
+    {% include head.html %}
+    <title>Home</title>
+</head>
+
+<body>
+
+    {% include header.html %}
+    <!-- header placeholder -->
+    <div id="bibtexViewerbg" onClick="closeBibtexViewer()">
+        <div id="bibtexViewer" onClick="event.stopPropagation(); copyAndCloseViewer();">
+            <div id="bibtexViewerHeader">
+                <div class="title">BibTex Viewer</div>
+                <div class="icon" onclick=" event.stopPropagation(); closeBibtexViewer()"><i class='modal-icon' data-feather="x"></i></div>
+            </div>
+            <div id="bibtexViewerBody"></div>
+            <div id="bibtexViewerClickContainer">
+                <div id="bibtexViewerClick">Click anywhere to copy</div>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Bibtex viewer
+        const mv = document.getElementById('bibtexViewer');
+        const content = document.getElementById('bibtexViewerBody');
+        const cont = document.getElementById('bibtexViewerClick');
+        let isModalOpen = false;
+
+        const bibTexViewer = document.getElementById('bibtexViewerbg');
+        const bibTexContent = document.getElementById('bibtexViewerBody');
+        const openBibtexViewer = (id) => {
+            bibTexViewer.classList.add('showModal');
+            bibTexContent.innerText = bibTexData[id];
+            isModalOpen = true;
+        }
+        const closeBibtexViewer = () => {
+            bibTexViewer.classList.remove('showModal');
+            isModalOpen = false;
+        };
+        mv.addEventListener("mouseenter", (e) => {
+            cont.classList.add('appear');
+        }, false);
+        mv.addEventListener("mouseleave", (e) => {
+            cont.classList.remove('appear');
+        }, false);
+        const copyAndCloseViewer = () => {
+            cont.classList.add('copied');
+            cont.innerText = "Copied to Clipboard! ✓";
+            navigator.clipboard.writeText(content.innerText);
+            setTimeout(() => {
+                closeBibtexViewer();
+                cont.innerText = "Click anywhere to copy";
+                cont.classList.remove('copied');
+            }, 1300);
+        }
+        // Event listener for modal
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && isModalOpen) closeBibtexViewer();
+        })
+    </script>
+    <div class="index-main-body">
+        <div class="index-main-body-padding">
+            <div style="height: 70px;"></div>
+            <div class="index-main-title" onclick="location.href = '/'">Vision and Learning Laboratory (VL) KAIST</div>
+            <div class="index-main-subtitle" id="index-main-subtitle-top"></div>
+            <img class="index-main-img" id="index-main-img" src="/img/template.jpg">
+            <div class="index-main-subtitle" id="index-main-subtitle-bottom"></div>
+            <div class="index-main-header" onclick="location.href = '/news/'">Latest News <i class='menu-icon' data-feather="chevron-right"></i></div>
+            <div class="index-news-grid" id="news-grid">
+            </div>
+            <div style="height: 20px;"></div>
+            <div class="index-main-header" onclick="location.href = '/publications/'">Latest Publications <i class='menu-icon' data-feather="chevron-right"></i></div>
+            <div class="publication-grid index-publication-grid" id="publication-grid">
+            </div>
+            <div style="height: 6px;"></div>
+            <!-- <div class="index-main-header" onclick="location.href = '/projects/'" style="margin-bottom: -15px;">Current Projects <i class='menu-icon' data-feather="chevron-right"></i></div>
+            <div id="project-base-grid"></div> -->
+            <script>
+                // Index Info GET
+                const getIndexInfo = async () => {
+                    const res = await axios.get('/content/index/index.json');
+                    document.getElementById('index-main-subtitle-top').innerText = res.data["about_us_top"];
+                    document.getElementById('index-main-subtitle-bottom').innerText = res.data["about_us_bottom"];
+                    document.getElementById('index-main-img').src = '/content/index/' + res.data["image"];
+                    console.log(res.data);
+                    return res.data;
+                }
+                // News Content Generator
+
+                const getNewsInfo = async (n_latest = 6) => {
+                    const newsGrid = document.getElementById('news-grid');
+                    const res = await axios.get('/content/news/index.json');
+                    console.log(res.data);
+                    let newsData = res.data;
+
+                    newsData.forEach((data, i) => {
+                        if (i >= n_latest) return;
+                        const link = ((type, payload) => {
+			    switch (type) {
+				case 'none':
+				    return '/news/';
+                                case 'link':
+                                    return payload;
+                                case 'data':
+                                    return `/viewer/?type=news&id=${payload}`;
+                                default:
+                                    return payload;
+                            }
+                        })(data.news_page.type, data.news_page.data);
+                        const shortSummary = (text) => {
+                            const MAX_LEN = 300;
+                            if (text.length > MAX_LEN) return text.substr(0, MAX_LEN) + "...";
+                            return text;
+			}
+			newsGrid.innerHTML +=
+                            "<div class='index-news-item'>" +
+                            "<div class='news-item-date'>" + data.dateTime + "</div>" +
+                            "<div class='news-item-title' onclick='location.href =  \" " + link + " \" '>" + data.title + "</div>" +
+                            "<div class='news-item-content'>" + marked(shortSummary(data.summary)) + "</div>" +
+                            "</div>"
+                    })
+                }
+                // Publication Content Generator
+                const getPublicationInfo = async (n_latest = 3) => {
+                    const publicationGrid = document.getElementById('publication-grid');
+                    const res = await axios.get('/content/publications/index.json');
+                    console.log(res.data);
+                    bibTexData = [];
+                    const publicationData = res.data;
+                    var mainPageCount = 0;
+                    publicationData.forEach((data, i) => {
+                        if (!data.showMainPage) return;
+                        if (mainPageCount >= n_latest) return;
+                        mainPageCount += 1;
+                        bibTexData.push(data.links.bibtex);
+                        const bibTexID = bibTexData.length - 1;
+                        var publicationLinkString = '';
+			if (data.links.hasOwnProperty('project')) {
+                            const link = ((type, payload) => {
+                                switch (type) {
+                                    case 'link':
+                                        return payload;
+                                    case 'data':
+                                        return `/viewer/?type=project&id=${payload}`;
+                                    default:
+                                        return payload;
+                                }
+                            })(data.links.project.type, data.links.project.data);
+                            publicationLinkString += `| <a href="${ link }">project page</a> `;
+                        }
+                        if (data.links.hasOwnProperty('paper')) publicationLinkString += `| <a href="${ data.links.paper }">paper</a> `;
+                        if (data.links.hasOwnProperty('code')) publicationLinkString += `| <a href="${ data.links.code }">code</a> `;
+                        if (data.links.hasOwnProperty('bibtex')) publicationLinkString += `| <a onclick=" openBibtexViewer(${bibTexID}); ">bibtex</a> `;
+                        publicationLinkString = publicationLinkString.slice(2, publicationLinkString.length)
+
+                        publicationGrid.innerHTML += '<div class="index-publication-item">' +
+                            `<img class="publication-image" src="/content/publications/thumbnail/${ data.image }">` +
+                            '<div class="publication-content-div">' +
+                            `<div class="publication-date">${ data.date }</div>` +
+                            `<div class="publication-title">${ marked(data.title) }</div>` +
+                            `<div class="publication-author">${ marked(data.authors) }</div>` +
+                            `<div class="publication-conference">${ marked(data.venue) }</div>` +
+                            '<div class="publication-links">' + publicationLinkString + '</div>' +
+                            '</div>' +
+                            '</div>'
+                    })
+                }
+                // Project Content Generator
+                const projectBase = document.getElementById('project-base-grid');
+                const updateProjectList = (data, user, n_projects = 4) => {
+                    projectBase.innerHTML = '<div class="project-grid" id="publication-grid">';
+                    data.forEach((dt, i) => {
+                        if (i > n_projects) return;
+                        let data = {};
+                        if (dt.hasOwnProperty('item')) data = dt.item;
+                        else data = dt;
+
+                        if (!data.isCurrent) return;
+                        if (data.isPublication) return;
+
+                        const link = ((type, payload) => {
+                            switch (type) {
+                                case 'link':
+                                    return payload;
+                                case 'data':
+                                    return `/viewer/?type=project&id=${payload}`;
+                                default:
+                                    return payload;
+                            }
+                        })(data.project_page.type, data.project_page.data);
+
+                        const members = ((memberArray, memberData) => {
+                            let HTML = '<div class="member-icon"><i class="members-info-icon circle" data-feather="users"></i></div>';
+                            const findMember = (id, data) => {
+                                console.log(data);
+                                let foundMemberObj = null;
+                                data.faculty.forEach((member) => {
+                                    if (member.id === id) foundMemberObj = member;
+                                });
+                                data.gradStudentsAndResearchers.forEach((member) => {
+                                    if (member.id === id) foundMemberObj = member;
+                                });
+                                data.interns.forEach((member) => {
+                                    if (member.id === id) foundMemberObj = member;
+                                });
+                                data.alumni.forEach((member) => {
+                                    if (member.id === id) foundMemberObj = member;
+                                });
+                                data.pastInterns.forEach((member) => {
+                                    if (member.id === id) foundMemberObj = member;
+                                });
+                                return foundMemberObj;
+                            }
+                            memberArray.forEach((member, i) => {
+                                const memberObj = findMember(member, memberData);
+                                let avatar;
+                                if (memberObj.imgHorizontallyLong) avatar = `<div class="members-photo"><img class="members-image horizontally-long" src="/content/members/profile-image/${ memberObj.img }"></div>`;
+                                else avatar = `<div class="members-photo"><img class="members-image" src="/content/members/profile-image/${ memberObj.img }"></div>`;
+
+                                HTML += `<div class='member-item'>` +
+                                    `<div class='member-avatar' onclick="location.href='/members/#${memberObj.id}'" >${avatar}<span class='tooltip'>${ memberObj.prefix + memberObj.firstName + ' ' + memberObj.lastName }</span></div>` +
+                                    `</div>`;
+                            })
+                            return HTML;
+                        })(data.member_id, user);
+                        projectBase.innerHTML +=
+                            "<div class='project-item'>" +
+                            `<img class="publication-image" src="/content/projects/thumbnail/${ data.thumbnail }">` +
+                            "<div class='publication-content-div'>" +
+                            `<div class='news-item-date'> ${ data.date } </div>` +
+                            `<div class='news-item-title' onclick='location.href = "${link}"'>${data.title}</div>` +
+                            `<div class='news-item-content'>${ marked(data.summary) }</div>` +
+                            `<div class='project-members'>${ members }</div>` +
+                            "</div>" +
+                            "</div>"
+                    })
+                    projectBase.innerHTML += '</div>';
+                }
+                const getProjectInfo = async (n_projects = 4) => {
+                    const asyncAPICalls = [
+                        axios.get('/content/members/index.json'),
+                        axios.get('/content/projects/index.json'),
+                    ];
+                    let userDataData, projectDataData;
+                    [userDataData, projectDataData] = await Promise.all(asyncAPICalls);
+                    userData = userDataData.data;
+                    projectData = projectDataData.data;
+                    console.log(projectData);
+                    projectData.forEach((data) => {
+                        let searchableUserString = '';
+                        data.member_id.forEach((member) => {
+                            searchableUserString += member + ' ';
+                        })
+                        data.searchableUserString = searchableUserString;
+                    });
+                    updateProjectList(projectData, userData, n_projects);
+                }
+
+                // Driver
+                const driver = async () => {
+                    const OIndexInfo = await getIndexInfo();
+                    const asyncJobs = [
+                        await getNewsInfo(OIndexInfo["latest_news"]["n_latest"]),
+                        await getPublicationInfo(OIndexInfo["latest_publications"]["n_latest"]),
+                        // await getProjectInfo(OIndexInfo["current_projects"]["n_latest"]),
+                    ];
+                    let [resNews, resPublication] = await Promise.all(asyncJobs);
+                    console.log(resNews, resPublication);
+                }
+
+                driver().then(() => {
+                    feather.replace({
+                        'stroke-width': 1.5
+                    });
+                }).catch((err) => {
+                    alert(`[ERROR]\nFailed to GET / PARSE Member Data. Please Contact Administrator.\nDetails: ${err}`);
+                })
+            </script>
+            <div style="height: 30px;"></div>
+        </div>
+    </div>
+    {% include footer.html %}
+</body>
+
+</html>

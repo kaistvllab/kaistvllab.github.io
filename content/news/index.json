@@ -1,0 +1,260 @@
+[
+  {
+    "tag": "Update", "tagColor": "#FFA500",
+        "dateTime": "18 Dec 2026",
+      "title": "Six papers are accepted to ICLR 2027.",
+          "summary": "",
+        "news_page": { "type": "none", "data": null }
+  },
+  {
+    "tag": "Update", "tagColor": "#FFA500",
+        "dateTime": "27 Sep 2026",
+      "title": "Seven papers are accepted to NeurIPS 2026. (One Spotlight)",
+          "summary": "",
+        "news_page": { "type": "none", "data": null }
+  },
+  {
+    "tag": "Update", "tagColor": "#FFA500",
+        "dateTime": "10 Sep 2026",
+      "title": "Three papers are accepted to COLM 2026 Workshop. (One Oral, Two Spotlight)",
+          "summary": "",
+        "news_page": { "type": "none", "data": null }
+  },
+  {
+    "tag": "Update", "tagColor": "#FFA500",
+        "dateTime": "10 July 2026",
+      "title": "One paper is accepted to COLM 2026.",
+          "summary": "",
+        "news_page": { "type": "none", "data": null }
+  },
+  {
+    "tag": "Update", "tagColor": "#FFA500",
+        "dateTime": "18 Jun 2026",
+      "title": "Two papers are accepted to ECCV 2026.",
+          "summary": "",
+        "news_page": { "type": "none", "data": null }
+  },
+  {
+    "tag": "Update", "tagColor": "#FFA500",
+        "dateTime": "1 May 2026",
+      "title": "Three papers are accepted to ICML 2026.",
+          "summary": "",
+        "news_page": { "type": "none", "data": null }
+  },
+  {
+    "tag": "Update", "tagColor": "#FFA500",
+        "dateTime": "11 Nov 2025",
+      "title": "Three papers are accepted to ICLR 2026.",
+          "summary": "",
+        "news_page": { "type": "none", "data": null }
+  },
+  {
+    "tag": "Update", "tagColor": "#FFA500",
+        "dateTime": "11 Nov 2025",
+      "title": "One paper is accepted to WACV 2026.",
+          "summary": "",
+        "news_page": { "type": "none", "data": null }
+  },
+  {
+    "tag": "Update", "tagColor": "#FFA500",
+        "dateTime": "17 Sep 2025",
+      "title": "Five papers are accepted to NeurIPS 2025.",
+          "summary": "",
+        "news_page": { "type": "none", "data": null }
+  },
+  {
+    "tag": "Update", "tagColor": "#FFA500",
+    "dateTime": "10 June 2025",
+    "title": "We moved to a new office in KRAFTON SoC Building, E3-5.",
+    "summary": "",
+    "news_page": { "type": "none", "data": null }
+  },
+  {
+    "tag": "Update", "tagColor": "#FFA500",
+    "dateTime": "23 Jan 2025",
+    "title": "One paper is accepted to ICLR 2025 as a Spotlight Presentation.",
+    "summary": "",
+    "news_page": { "type": "none", "data": null }
+  },
+  {
+    "tag": "Update", "tagColor": "#FFA500",
+    "dateTime": "20 Dec 2024",
+    "title": "One paper is accepted to AAAI 2025 as an Oral Presentation.",
+    "summary": "",
+    "news_page": { "type": "none", "data": null }
+  },
+  {
+    "dateTime": "25 Sep 2024",
+    "title": "Three papers are accepted to NeurIPS 2024.",
+    "summary": "",
+    "news_page": { "type": "none", "data": null }
+  },
+  {
+    "dateTime": "13 Aug 2024",
+    "title": "One paper is accepted to ECCV 2024 as an Oral Presentation.",
+    "summary": "",
+    "news_page": { "type": "none", "data": null }
+  },
+  {
+    "dateTime": "2 Jul 2024",
+    "title": "One paper is accepted to ICML 2024 Workshop.",
+    "summary": "",
+    "news_page": { "type": "none", "data": null }
+  },
+  {
+    "dateTime": "7 Feb 2024",
+    "title": "One paper is accepted to ICLR 2024.",
+    "summary": "",
+    "news_page": { "type": "none", "data": null }
+  },
+  {
+    "dateTime": "5 Sep 2023",
+    "title": "Two papers are accepted to NeurIPS 2023 (one spotlight and one workshop).",
+    "summary": "",
+    "news_page": { "type": "none", "data": null }
+  },
+  {
+    "dateTime": "5 Jul 2023",
+    "title": "One paper is accepted to ICML 2023 as an oral presentation.",
+    "summary": "",
+    "news_page": { "type": "none", "data": null }
+  },
+  {
+    "dateTime": "22 Mar 2023",
+    "title": "Our paper on universal few-shot learning has received an Outstanding Paper Award at ICLR 2023.",
+    "summary": "",
+    "news_page": { "type": "none", "data": null }
+  },
+  {
+    "dateTime": "28 Feb 2023",
+    "title": "One paper is accepted to CVPR 2023.",
+    "summary": "",
+    "news_page": { "type": "none", "data": null }
+  },
+  {
+    "dateTime": "30 Jan 2023",
+    "title": "Donggyun Kim (PhD student) won 29th Samsung Humantech Paper Award (Silver Prize).",
+    "summary": "",
+    "news_page": { "type": "none", "data": null }
+  },
+  {
+    "dateTime": "21 Jan 2023",
+    "title": "A paper is accepted to ICLR 2023 as an oral (notable 5%) presentation after being ranked #1 in review ratings among the 4,966 submissions.",
+    "summary": "",
+    "news_page": {"type": "data", "data": "vtm"}
+  },	  
+  {
+    "dateTime": "18 Nov 2022",
+    "title": "Jinwoo Kim (PhD student) won Qualcomm Innovation Fellowship Korea 2022.",
+    "summary": "",
+    "news_page": { "type": "none", "data": null }
+  },
+  {
+    "dateTime": "25 Sep 2022",
+    "title": "Two papers are accepted to NeurIPS 2022.",
+    "summary": "",
+    "news_page": { "type": "none", "data": null }
+  },
+  {
+    "dateTime": "29 Aug 2022",
+    "title": "Tien Dat Nguyen (undergraduate student) won an excellence award for his URP project.",
+    "summary": "",
+    "news_page": { "type": "none", "data": null }
+  },
+  {
+    "dateTime": "20 Jul 2022",
+    "title": "One paper is accepted to ECCV 2022.",
+    "summary": "",
+    "news_page": { "type": "none", "data": null }
+  },
+  {
+    "dateTime": "20 Jun 2022",
+    "title": "One paper is accepted to ICIP 2022.",
+    "summary": "",
+    "news_page": { "type": "none", "data": null }
+  },
+  {
+    "dateTime": "18 Apr 2022",
+    "title": "Jinwoo Kim (PhD student) is selected as a recipient of Kwanjeong Education Foundation Scholarship.",
+    "summary": "",
+    "news_page": { "type": "none", "data": null }
+  },
+  {
+    "dateTime": "1 Apr 2022",
+    "title": "One paper is accepted to ICASSP 2022.",
+    "summary": "",
+    "news_page": { "type": "none", "data": null }
+  },
+  {
+    "dateTime": "2 Mar 2022",
+    "title": "One paper is accepted to CVPR 2022.",
+    "summary": "",
+    "news_page": { "type": "none", "data": null }
+  },
+  {
+    "dateTime": "9 Feb 2022",
+    "title": "One paper is accepted to MLDD workshop @ ICLR 2022.",
+    "summary": "",
+    "news_page": { "type": "none", "data": null }
+  },
+  {
+    "dateTime": "9 Feb 2022",
+    "title": "One paper is accepted to ICLR 2022.",
+    "summary": "",
+    "news_page": { "type": "none", "data": null }
+  },
+  {
+    "dateTime": "28 Oct 2021",
+    "title": "One paper is accepted to BMVC 2021.",
+    "summary": "",
+    "news_page": { "type": "none", "data": null }
+  },
+  {
+    "dateTime": "27 Oct 2021",
+    "title": "Two papers are accepted to NeurIPS 2021.",
+    "summary": "",
+    "news_page": { "type": "none", "data": null }
+  },
+  {
+    "dateTime": "28 Feb 2021",
+    "title": "Two papers are accepted to CVPR 2021.",
+    "summary": "",
+    "news_page": { "type": "none", "data": null }
+  },
+  {
+    "dateTime": "14 Jan 2021",
+    "title": "One paper is accepted to ICLR 2021.",
+    "summary": "",
+    "news_page": { "type": "none", "data": null }
+  },
+  {
+    "dateTime": "31 Oct 2020",
+    "title": "One paper is accepted to WACV 2021.",
+    "summary": "",
+    "news_page": { "type": "none", "data": null }
+  },
+  {
+    "dateTime": "26 Sep 2020",
+    "title": "One paper is accepted to NeurIPS 2020.",
+    "summary": "",
+    "news_page": { "type": "none", "data": null }
+  },
+  {
+    "dateTime": "3 Jul 2020",
+    "title": "One paper is accepted to ECCV 2020.",
+    "summary": "",
+    "news_page": { "type": "none", "data": null }
+  },
+  {
+    "dateTime": "6 Sep 2019",
+    "title": "One paper is accepted to AAAI 2020.",
+    "summary": "",
+    "news_page": { "type": "none", "data": null }
+  },
+  {
+    "dateTime": "22 Jul 2019",
+    "title": "One paper is accepted to ICCV 2019.",
+    "summary": "",
+    "news_page": { "type": "none", "data": null }
+  }
+]

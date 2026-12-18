@@ -1,0 +1,261 @@
+.publication-search-bar {
+    /*border: solid 1px rgba(0,0,0,0.05);*/
+    /*background: rgba(166,166,166,0.1);*/
+    /*border-radius: 5px;*/
+    padding: 10px 0 0 0;
+    display: flex;
+    align-items: center;
+}
+
+.publication-search-bar .publication-search {
+    width: 100%;
+    height: 17px;
+    border-radius: 2px;
+    border: solid 1px rgba(0,0,0,0.3);
+    color: black;
+    padding: 10px;
+    padding-left: 30px;
+}
+
+.publication-date-header {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    margin-top: 30px;
+    margin-bottom: 20px;
+}
+
+.publication-search-icon {
+    width: 16px;
+    height: 16px;
+    margin-right: -16px;
+    stroke-width: 1.5;
+    stroke: rgba(0,0,0,0.4);
+    transform: translateX(8px);
+}
+
+.publication-dropdown {
+    padding: 10px 10px 10px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: right;
+}
+
+@media screen and (max-width: 720px) {
+    .publication-search-bar {
+        display: unset;
+    }
+    .publication-search-bar .publication-search {
+        width: calc(100% - 55px);
+    }
+    .publication-search-icon {
+        transform: translate(13px, 3px);
+    }
+    .publication-dropdown {
+        display: none;
+    }
+}
+
+
+.publication-dropdown .selected-option {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(0,0,0,0.8);
+}
+
+.publication-dropdown .dropdown-open {
+    padding-left: 8px;
+}
+
+.publication-dropdown .dropdown-icon {
+    width: 16px;
+    height: 16px;
+    margin-right: -8px;
+    margin-top: 8px;
+    stroke-width: 1.5;
+    stroke: rgba(0,0,0,0.4);
+}
+
+/*.publication-dropdown .dropdown-icon:hover {*/
+/*    transform: rotate(180deg);*/
+/*    animation: icon-rotate 0.2s cubic-bezier(0,0,1,1);*/
+/*}*/
+
+@keyframes icon-rotate {
+    0% {
+        transform: rotate(0);
+    }
+    100% {
+        transform: rotate(180deg);
+    }
+}
+
+.publication-dropdown .dropdown {
+    flex-direction: column;
+}
+
+.publication-grid .index-publication-item .publication-image {
+    width: 25%;
+    object-fit: contain;
+    height: auto;
+}
+
+.publication-grid .index-publication-item .publication-date {
+    font-family: 'Noto Sans KR', 'Gothic A1', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+    font-weight: 700;
+    border-radius: 5px;
+    font-size: 11px;
+    color: #000000b3;
+    margin: 0 0 5px 0;
+}
+
+.publication-grid p {
+    margin: 0;
+}
+
+.publication-grid .index-publication-item .publication-author {
+    margin-top: 3px;
+    font-size: 14px;
+}
+
+.publication-grid .index-publication-item .publication-conference {
+    margin-top: 3px;
+}
+
+.publication-grid .index-publication-item .publication-links {
+    margin-top: 3px;
+}
+
+.publication-grid .index-publication-item {
+    justify-content: flex-start;
+    margin: 20px 0;  
+    border: 1px solid rgba(0,0,0,0.1);  
+    padding: 15px;  
+    border-radius: 5px;  
+    
+}
+
+.publication-grid .index-publication-item .publication-content-div {
+    width: 70%;
+    margin-left: 10px;
+}
+
+
+@media screen and (max-width: 900px) {
+    .publication-grid .index-publication-item .publication-image {
+        width: 40%;
+        object-fit: contain;
+        height: auto;
+    }
+    .publication-grid .index-publication-item .publication-content-div {
+        width: 70%;
+    }
+}
+
+@media screen and (max-width: 450px) {
+    .publication-grid .index-publication-item {
+        justify-content: flex-start;
+        margin-bottom: 30px;
+    }
+    .publication-grid .index-publication-item .publication-image {
+        width: 100%;
+        padding: 0 2px;
+        object-fit: contain;
+        height: auto;
+    }
+    .publication-grid .index-publication-item .publication-content-div {
+        width: 100%;
+        margin-left: -2px;
+    }
+}
+
+/* Bibtex Modal */
+.showModal {
+    display: unset !important;
+}
+
+#bibtexViewerbg {
+    display: none;
+    position: fixed; top: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.4);
+    z-index: 99999999999;
+}
+
+#bibtexViewer {
+    border-radius: 10px;
+    padding: 10px;
+    background: #fcfcfc;
+    width: calc(100% - 40px); max-width: 720px;
+    /*height: 30px;*/
+    margin: 100px auto;
+}
+
+#bibtexViewer:hover {
+    /*background: #013667;*/
+    /*color: white;*/
+    cursor: pointer;
+    /*animation: gradualFill 200ms forwards;*/
+}
+
+#bibtexViewer .appear {
+    transform: translateY(0);
+    animation: moveUpAppear 400ms cubic-bezier(0.6, 0.01, 0.01, 1);
+}
+
+#bibtexViewer .copied {
+    background: #088bff; color: white;
+}
+
+@keyframes moveUpAppear {
+    0% { transform: translateY(50px) }
+    100% { transform: translateY(0px) }
+}
+
+#bibtexViewerClickContainer {
+    overflow: hidden;
+    padding-bottom: 8px;
+}
+
+#bibtexViewerClick {
+    transform: translateY(50px);
+    width: 162px;
+    font-family: 'Noto Sans KR', 'Gothic A1', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+    font-size: 14px; font-weight: 700;
+    margin: auto;
+    border-radius: 10px;
+    margin-bottom: 0px;
+    padding: 4px 16px;
+    color: #088bff;
+    border: solid 1px #088bff;
+}
+
+#bibtexViewerHeader {
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#bibtexViewerHeader .title {
+    font-family: 'Gothic A1', -apple-system, sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+}
+
+#bibtexViewerHeader .icon {
+    font-family: 'Source Code Pro', monospace;
+    font-weight: 300;
+    font-size: 20px;
+}
+
+#bibtexViewerHeader .icon:hover {
+    cursor: pointer;
+}
+
+#bibtexViewerBody {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 14px;
+    padding: 10px;
+}

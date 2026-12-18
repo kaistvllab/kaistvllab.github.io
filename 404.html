@@ -1,0 +1,33 @@
+---
+permalink: /404.html
+---
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    {% include head.html %}
+    <title>Page Not Found</title>
+    <script>
+        // Redirect addresses of the old PHP site to the new pages.
+        (() => {
+            const p = location.pathname;
+            const pages = { '/index.php': '/', '/members.php': '/members/', '/projects.php': '/projects/',
+                '/publications.php': '/publications/', '/classes.php': '/courses/', '/news.php': '/news/', '/about.php': '/' };
+            if (pages[p]) return location.replace(pages[p] + location.hash);
+            const m = p.match(/^\/viewer\/(project|news)\/([^/]+)\/?$/);
+            if (m) return location.replace(`/viewer/?type=${m[1]}&id=${m[2]}`);
+        })();
+    </script>
+</head>
+<body>
+    {% include header.html %}
+    <div class="index-main-body">
+        <div class="index-main-body-padding">
+            <div style="height: 70px;"></div>
+            <div class="index-main-title">Page Not Found</div>
+            <div class="index-main-subtitle">The page you are looking for does not exist. <a href="/">Go to the main page</a></div>
+            <div style="height: 30px;"></div>
+        </div>
+    </div>
+    {% include footer.html %}
+</body>
+</html>

@@ -1,0 +1,944 @@
+[
+  {
+    "id": "Lee2027async",
+    "title": "Asynchronous Flow Map Language Models",
+    "date": "Dec 2026",
+    "uploadDate": "2026-12-18",
+    "image": "lee2027async.png",
+    "authors": "Chanhyuk Lee, Wonjung Kim, Patrick Pynadath, Jaehoon Yoo, Satoshi Hayakawa, Ruqi Zhang, Jinwoo Kim†, Seunghoon Hong†",
+    "venue": "ICLR 2027",
+    "showMainPage": true,
+    "links": {
+                "paper": "https://arxiv.org/abs/2610.42018"
+              }
+  },
+  {
+    "id": "Suleymanzade2027looped",
+    "title": "Thinking with Looped Flows",
+    "date": "Dec 2026",
+    "uploadDate": "2026-12-18",
+    "image": "suleymanzade2027looped.png",
+    "authors": "Ayhan Suleymanzade, Chanhyuk Lee, Floor Eijkelboom, Nicholas M. Boffi, İsmail İlkan Ceylan†, Jinwoo Kim†",
+    "venue": "ICLR 2027",
+    "showMainPage": true,
+    "links": {
+                "paper": "https://arxiv.org/abs/2609.11801"
+              }
+  },
+  {
+    "id": "Park2027rewriting",
+    "title": "Why Does Rewriting Pretraining Data Improve Generalization?",
+    "date": "Dec 2026",
+    "uploadDate": "2026-12-18",
+    "image": "park2027rewriting.png",
+    "authors": "Jiyun Park*, Jinwoo Kim*, Kyungbin Min, Hoyeon Chang, Sohee Yang, Kyunghyun Cho†, Seunghoon Hong†",
+    "venue": "ICLR 2027",
+    "showMainPage": true,
+    "links": {
+
+              }
+  },
+  {
+    "id": "Li2027rwgf",
+    "title": "One-step Generation via Riemannian Wasserstein Gradient Flows",
+    "date": "Dec 2026",
+    "uploadDate": "2026-12-18",
+    "image": "li2027rwgf.png",
+    "authors": "David Li, Chanhyuk Lee, Jaehoon Yoo, Nikita Gushchin, Floor Eijkelboom, Eric Moulines, Maxim Panov, Alexander Korotin, Seunghoon Hong†, Jinwoo Kim†",
+    "venue": "ICLR 2027",
+    "showMainPage": true,
+    "links": {
+                "paper": "https://arxiv.org/abs/2610.04454"
+              }
+  },
+  {
+    "id": "Cha2027anisotropic",
+    "title": "Anisotropic Stochasticity for Inference-Time Scaling of Flow Models",
+    "date": "Dec 2026",
+    "uploadDate": "2026-12-18",
+    "image": "cha2027anisotropic.png",
+    "authors": "Yeonwoo Cha, Yunseo Park, Seunghoon Hong",
+    "venue": "ICLR 2027",
+    "showMainPage": true,
+    "links": {
+                "paper": "https://arxiv.org/abs/2612.01677"
+              }
+  },
+
+  {
+    "id": "Yoo2027scfmlm",
+    "title": "Self-conditioned Flow Map Language Models via Fixed-point Flows",
+    "date": "Dec 2026",
+    "uploadDate": "2026-12-18",
+    "image": "yoo2026scfmlm.png",
+    "authors": "Jaehoon Yoo*, Wonjung Kim*, Floor Eijkelboom, Chanhyuk Lee, Nicholas M. Boffi, Seunghoon Hong†, Jinwoo Kim†",
+    "venue": "ICLR 2027; NonAR-LM Workshop @ COLM 2026 <font color=red><b>Oral Presentation</b></font>",
+    "showMainPage": true,
+    "links": {
+                "paper": "https://arxiv.org/abs/2607.00714",
+                "code": "https://github.com/Ugness/self-conditioned-fmlm"
+              }
+  },
+
+  {
+    "id": "lee2026patchkv",
+    "title": "PatchKV: Weight-Space Compensation of KV Cache",
+    "date": "Sep 2026",
+    "uploadDate": "2026-09-27",
+    "image": "lee2026patchkv.png",
+    "authors": "Chanryeol Lee, Chanhyuk Lee, Yeonwoo Choi, Donggyun Kim†, Seunghoon Hong†",
+    "venue": "NeurIPS 2026",
+    "showMainPage": true,
+    "links": {
+                "paper": "https://arxiv.org/abs/2609.39329",
+                "code": "https://github.com/cusasak/PatchKV"
+              }
+  },
+  {
+    "id": "Kim2026selfix",
+    "title": "Root-Selecting Fixed-Point Inversion for Rectified Flows via Trajectory Straightness",
+    "date": "Sep 2026",
+    "uploadDate": "2026-09-27",
+    "image": "kim2026selfix.png",
+    "authors": "Semin Kim, Jihwan Yoon, Seunghoon Hong",
+    "venue": "NeurIPS 2026",
+    "showMainPage": true,
+    "links": {
+                "paper": "https://arxiv.org/abs/2606.17584",
+                "code": "https://github.com/seminkim/selfix"
+              }
+  },
+  {
+    "id": "Kiet2026mvrd",
+    "title": "Multi-View Relational Distillation for Spatial Reasoning with Vision-Language Models",
+    "date": "Sep 2026",
+    "uploadDate": "2026-09-27",
+    "image": "nguyen2026mvrd.png",
+    "authors": "Kiet T. Nguyen, Hanbo Shim, Jinwoo Kim†, Seunghoon Hong†",
+    "venue": "NeurIPS 2026",
+    "showMainPage": true,
+    "links": {
+                "paper": "https://arxiv.org/abs/2608.10864"
+              }
+  },
+
+  {
+    "id": "Kim2026hyperflow",
+    "title": "HyperFlow: Gradient-Free Emulation of Few-Shot Fine-Tuning",
+    "date": "Sep 2026",
+    "uploadDate": "2026-09-27",
+    "image": "kim2026hyperflow.png",
+    "authors": "Donggyun Kim, Chanwoo Kim, Seunghoon Hong",
+    "venue": "NeurIPS 2026",
+    "showMainPage": true,
+    "links": {
+                "paper": "https://arxiv.org/abs/2504.15323"
+              }
+  },
+      {
+    
+    "id": "Lee26flm",
+        "title": "Flow Map Language Models: One-step Language Modeling via Continuous Denoising",
+      "date": "Sep 2026",
+          "uploadDate": "2026-09-27",
+        "image": "lee2026flm.png",
+            "authors": "Chanhyuk Lee, Jaehoon Yoo, Manan Agarwal, Sheel Shah, Jerry Huang, Aditi Raghunathan, Seunghoon Hong, Nicholas M. Boffi†, Jinwoo Kim†",
+        "venue": "NeurIPS 2026; NonAR-LM Workshop @ COLM 2026 <font color=red><b>Spotlight Presentation</b></font>",
+              "showMainPage": false,
+            "links": {
+              "paper": "https://arxiv.org/abs/2602.16813",
+              "code": "https://github.com/david3684/flm",
+              "project": {
+                "type": "link",
+                "data": "https://one-step-lm.github.io/"
+              }
+            }
+},
+  {
+    "id": "Kim26mut",
+        "title": "MUX: Continuous Reasoning via Multiplexed Tokens",
+      "date": "Sep 2026",
+          "uploadDate": "2026-02-27",
+        "image": "kim2026mux.png",
+            "authors": "Ayhan Suleymanzade, Halil Alperen Gozeten, Michael Bronstein, İsmail İlkan Ceylan†, Jinwoo Kim†",
+        "venue": "NeurIPS 2026 <font color=red><b>Spotlight Presentation</b></font>",
+              "showMainPage": false,
+            "links": {
+              "paper": "https://openreview.net/forum?id=Ee78Uqsq0a",
+              "code": "https://github.com/MisakiTaro0414/mux"
+            }
+  },
+{
+    "id": "huang2026relagent",
+    "title": "RelAgent: LLM Agents as Data Scientists for Relational Learning",
+    "date": "Sep 2026",
+    "uploadDate": "2026-09-27",
+    "image": "kim2026relagent.png",
+    "authors": "Xingyue Huang, Louis Tichelman, Jinwoo Kim, Krzysztof Olejniczak, İsmail İlkan Ceylan",
+    "venue": "NeurIPS 2026; GFM Workshop @ ICML 2026",
+    "showMainPage": false,
+    "links": {
+                "paper": "https://arxiv.org/abs/2605.07840"
+              }
+  },
+
+  {
+    "id": "Yoo2026sc",
+    "title": "Posterior Refinement: Fast Language Generation via Any-Order Flow Maps",
+    "date": "July 2026",
+    "uploadDate": "2026-07-10",
+    "image": "agarwaletal2026fmlmplus.png",
+    "authors": "Manan Agarwal*, Sheel Shah*, Chanhyuk Lee, Jaehoon Yoo, Jerry Huang, Seunghoon Hong, Aditi Raghunathan, Jinwoo Kim†, Nicholas M. Boffi†",
+    "venue": "NonAR-LM Workshop @ COLM 2026 <font color=red><b>Spotlight Presentation</b></font>",
+    "showMainPage": true,
+    "links": {
+                "paper": "https://arxiv.org/abs/2606.24773",
+                "code": "https://github.com/MananAg007/posterior-refinement"
+              }
+  },
+    {
+    "id": "Kim2026hyper",
+    "title": "HyperThink: Text-to-parameter hypernetworks for efficient reasoning",
+    "date": "July 2026",
+    "uploadDate": "2026-07-10",
+    "image": "kim2026hyperthink.png",
+    "authors": "Donggyun Kim*, Jack Lu*, Chanwoo Kim, Mengye Ren, Seunghoon Hong",
+    "venue": "COLM 2026",
+    "showMainPage": true,
+    "links": {
+                "paper": "https://arxiv.org/abs/2610.03039"
+              }
+  },
+  {
+    "id": "Choi2026sink",
+    "title": "When Sinks Help or Hurt: Unified Framework for Attention Sink in Large Vision-Language Models",
+    "date": "Jun 2026",
+    "uploadDate": "2026-06-18",
+    "image": "choi2026sink.png",
+    "authors": "Jiho Choi, Jaemin Kim, Sanghwan Kim†, Seunghoon Hong†, Jin-Hwi Park†",
+    "venue": "ECCV 2026",
+    "showMainPage": true,
+    "links": {
+                "paper": "https://arxiv.org/abs/2604.03316"
+              }
+  },
+  {
+    "id": "cha2026fds",
+    "title": "Training-Free Refinement of Flow Matching with Divergence-based Sampling",
+    "date": "Jun 2026",
+    "uploadDate": "2026-06-18",
+    "image": "cha2026fds.png",
+    "authors": "Yeonwoo Cha, Jaehoon Yoo, Semin Kim, Yunseo Park, Jinhyeon Kwon, Seunghoon Hong",
+    "venue": "ECCV 2026",
+    "showMainPage": true,
+    "links": {
+                "paper": "https://arxiv.org/abs/2604.04646",
+                "project": {
+                  "type": "link",
+                  "data": "https://yeonwoo378.github.io/official_fds"
+                },
+                "code": "https://github.com/yeonwoo378/flow-divergence-sampler"
+              }
+  },
+  {
+    "id": "olejniczak2026what",
+    "title": "What are the Right Symmetries for Formal Theorem Proving?",
+    "date": "May 2026",
+    "uploadDate": "2026-05-22",
+    "image": "kim2026proving.png",
+    "authors": "Krzysztof Olejniczak, Radoslav Dimitrov, Xingyue Huang, Bernardo Cuenca Grau, Jinwoo Kim†, İsmail İlkan Ceylan†",
+    "venue": "AI4Math Workshop @ ICML 2026",
+    "showMainPage": false,
+    "links": {
+                "paper": "https://arxiv.org/abs/2605.22257",
+                "code": "https://github.com/kolejnyy/rw-ensembles"
+              }
+  },
+  
+  {
+    "id": "Lee26Var",
+    "title": "Variable-Length Tokenization via Learnable Global Merging for Diffusion Transformers",
+    "date": "May 2026",
+    "uploadDate": "2026-05-01",
+    "image": "lee2026lgm.png",
+    "authors": "Dong Hoon Lee, Seunghoon Hong",
+    "venue": "ICML 2026",
+    "showMainPage": true,
+    "links": {
+                "paper": "https://arxiv.org/abs/2606.20076",
+                "code": "https://github.com/movinghoon/lgm"
+                
+              }
+  },
+  {
+    "id": "Yoo26IMDM",
+    "title": "Infinite Mask Diffusion for Few-Step Distillation",
+    "date": "May 2026",
+    "uploadDate": "2026-05-01",
+    "image": "yoo2026imdm.png",
+    "authors": "Jaehoon Yoo*, Wonjung Kim*, Chanhyuk Lee, Seunghoon Hong",
+    "venue": "ICML 2026",
+    "showMainPage": true,
+    "links": {
+                "paper": "https://arxiv.org/abs/2605.10518",
+                "project": {
+                  "type": "link",
+                  "data": "https://ugness.github.io/official_imdm/"
+                },
+                "code": "https://github.com/Ugness/IMDM"
+              }
+  },
+  {
+    "id": "Kim26tied",
+    "title": "Inverting Data Transformations via Diffusion Sampling",
+    "date": "May 2026",
+    "uploadDate": "2026-05-01",
+    "image": "kim2026tied.png",
+    "authors": "Jinwoo Kim*, Sékou-Oumar Kaba*, Jiyun Park, Seunghoon Hong†, Siamak Ravanbakhsh†",
+    "venue": "ICML 2026",
+    "showMainPage": true,
+    "links": {
+                "paper": "https://arxiv.org/abs/2602.08267",
+                "code": "https://github.com/jw9730/tied"
+                
+              }
+  },
+
+  {
+    "id": "Lee26adarank",
+        "title": "AdaRank: Adaptive Rank Pruning for Enhanced Model Merging",
+      "date": "Jan 2026",
+          "uploadDate": "2026-01-27",
+        "image": "lee2026adarank.png",
+            "authors": "Chanhyuk Lee, Jiho Choi, Chanryeol Lee, Donggyun Kim, Seunghoon Hong",
+        "venue": "ICLR 2026",
+              "showMainPage": true,
+            "links": {
+              "paper": "https://arxiv.org/abs/2503.22178",
+              "code": "https://github.com/david3684/adarank"
+            }
+},
+  {
+    "id": "Cha26flowbind",
+        "title": "FlowBind: Efficient Any-to-Any Generation with Bidirectional Flows",
+      "date": "Jan 2026",
+          "uploadDate": "2026-01-27",
+        "image": "cha2026flowbind.png",
+            "authors": "Yeonwoo Cha*, Semin Kim*, Jinhyeon Kwon, Seunghoon Hong",
+        "venue": "ICLR 2026",
+              "showMainPage": true,
+            "links": {
+              "paper": "https://arxiv.org/abs/2512.15420",
+              "code": "https://github.com/yeonwoo378/flowbind",
+              "project": {
+                "type": "link",
+                "data": "https://yeonwoo378.github.io/official_flowbind/"
+              }
+            }
+},
+  {
+    "id": "Kim26flock",
+        "title": "Flock: A Knowledge Graph Foundation Model via Learning on Random Walks",
+      "date": "Oct 2025",
+          "uploadDate": "2026-01-27",
+        "image": "kim2025flock.png",
+            "authors": "Jinwoo Kim*, Xingyue Huang*, Krzysztof Olejniczak, Kyungbin Min, Michael Bronstein, Seunghoon Hong, İsmail İlkan Ceylan",
+        "venue": "ICLR 2026",
+              "showMainPage": true,
+            "links": {
+              "paper": "https://arxiv.org/abs/2510.01510",
+              "code": "https://github.com/jw9730/flock-pytorch"
+            }
+},
+  {
+	    "id": "Lee26owrep",
+	        "title": "OW-Rep: Open-World Object Detection with Instance Representation Learning",
+		    "date": "Jan 2026",
+		        "uploadDate": "2026-01-27",
+			    "image": "lee2026owrep.png",
+			        "authors": "Sunoh Lee*, Minsik Jeon*, Jihong Min, Junwon Seo",
+          "venue": "WACV 2026",
+				        "showMainPage": false,
+					    "links": {
+                "paper": "https://arxiv.org/abs/2409.16073",
+                "project": {
+                  "type": "link",
+                  "data": "https://sunohlee.github.io/OW-Rep/"
+                }
+
+              }
+              
+},
+
+{
+	    "id": "Kim25meanflow",
+	        "title": "Sequence Modeling with Spectral Mean Flows",
+		    "date": "Sep 2025",
+		        "uploadDate": "2025-09-17",
+			    "image": "kim2025meanflow.png",
+			        "authors": "Jinwoo Kim, Max Beier, Petar Bevanda, Nayun Kim, Seunghoon Hong",
+          "venue": "NeurIPS 2025",
+				        "showMainPage": true,
+					    "links": {
+                "paper": "https://arxiv.org/abs/2510.15366",
+                "code": "https://github.com/jw9730/spectral-mean-flow"
+              }
+},
+{
+	    "id": "Kiet25UFC",
+	        "title": "Universal Few-shot Spatial Control for Diffusion Models",
+		    "date": "Sep 2025",
+		        "uploadDate": "2025-09-17",
+			    "image": "nguyen2025ufc.png",
+			        "authors": "Kiet T Nguyen, Chanhyuk Lee, Donggyun Kim, Dong Hoon Lee, Seunghoon Hong",
+          "venue": "NeurIPS 2025",
+				        "showMainPage": true,
+					    "links": {
+                "paper": "https://arxiv.org/abs/2509.07530",
+                "code": "https://github.com/kietngt00/UFC"
+              }
+},
+{
+	    "id": "Yoo25redi",
+	        "title": "ReDi: Rectified Discrete Flow",
+		    "date": "Sep 2025",
+		        "uploadDate": "2025-09-17",
+			    "image": "yoo2025redi.png",
+			        "authors": "Jaehoon Yoo, Wonjung Kim, Seunghoon Hong",
+          "venue": "NeurIPS 2025",
+				        "showMainPage": true,
+					    "links": {
+                "paper": "https://arxiv.org/abs/2507.15897",
+                "code": "https://github.com/Ugness/ReDi_discrete"
+              }
+},
+{
+	    "id": "Jung25_2",
+	        "title": "Disentangled Representation Learning via Modular Compositional Bias",
+		    "date": "Sep 2025",
+		        "uploadDate": "2025-09-17",
+			    "image": "jung2025disentangle.png",
+			        "authors": "Whie Jung, Dong Hoon Lee, Seunghoon Hong",
+          "venue": "NeurIPS 2025",
+				        "showMainPage": true,
+					    "links": {
+                "paper": "https://arxiv.org/abs/2510.21402",
+                "code": "https://github.com/whieya/Compositional-DRL"
+              }
+},
+{
+	    "id": "Jung25_2",
+	        "title": "Bridging the gap to real-world language-grounded visual concept learning",
+		    "date": "Sep 2025",
+		        "uploadDate": "2025-09-17",
+			    "image": "jung2025bridging.png",
+			        "authors": "Whie Jung, Semin Kim, Junee Kim, Seunghoon Hong",
+          "venue": "NeurIPS 2025",
+				        "showMainPage": true,
+					    "links": {
+                "paper": "https://arxiv.org/abs/2510.21412",
+                "code": "https://github.com/whieya/Language-grounded-VCL"
+                
+              }
+},
+  {
+    "id": "kim2024revisiting",
+    "title": "Revisiting Random Walks for Learning on Graphs",
+    "date": "Apr 2025",
+    "uploadDate": "2025-01-23",
+    "image": "kim2024revisiting.png",
+    "authors": "Jinwoo Kim, Olga Zaghen*, Ayhan Suleymanzade*, Youngmin Ryou, Seunghoon Hong",
+  "venue": "ICLR 2025 <font color=red><b>Spotlight Presentation</b></font>; GRaM Workshop @ICML 2024",
+    "showMainPage": true,
+    "links": {
+      "paper": "https://arxiv.org/abs/2407.01214",
+      "code": "https://github.com/jw9730/random-walk",
+      "bibtex": "@article{kim2024revisiting,\n author = {Jinwoo Kim and Olga Zaghen and Ayhan Suleymanzade and Youngmin Ryou and Seunghoon Hong},\n title = {Revisiting Random Walks for Learning on Graphs},\n journal = {arXiv},\n year = {2024}\n}"
+      }
+    },
+    {
+    "id": "cho20233d",
+    "title": "3D Denoisers are Good 2D Teachers: Molecular Pretraining via Denoising and Cross-Modal Distillation",
+    "date": "Feb 2025",
+    "uploadDate": "2025-02-01",
+    "image": "cho20233d.png",
+    "authors": "Sungjun Cho, Dae-Woong Jeong, Sung Moon Ko, Jinwoo Kim, Sehui Han, Seunghoon Hong, Honglak Lee, Moontae Lee",
+  "venue": "AAAI 2025 <font color=red><b>Oral Presentation</b></font>",
+    "showMainPage": false,
+    "links": {
+      "paper": "https://arxiv.org/abs/2309.04062",
+      "bibtex": "@article{cho20233d,\n author = {Sungjun Cho and Dae-Woong Jeong and Sung Moon Ko and Jinwoo Kim and Sehui Han and Seunghoon Hong and Honglak Lee and Moontae Lee},\n title = {3D Denoisers are Good 2D Teachers: Molecular Pretraining via Denoising and Cross-Modal Distillation},\n journal = {arXiv},\n year = {2023}\n}"
+    }
+    },
+  {
+    "id": "cho2024meta",
+    "title": "Revisiting Weight Averaging for Model Merging",
+    "date": "Nov 2024",
+    "uploadDate": "2024-11-01",
+    "image": "choi2024cart.png",
+    "authors": "Jiho Choi*, Donggyun Kim*, Chanhyuk Lee, Seunghoon Hong",
+  "venue": "arXiv 2024",
+    "showMainPage": true,
+    "links": {
+      "paper": "https://arxiv.org/abs/2412.12153",
+      "code": "https://github.com/JH-GEECS/CART"
+    }
+  },
+  {
+    "id": "cho2024meta",
+    "title": "Meta-Controller: Few-Shot Imitation of Unseen Embodiments and Tasks in Continuous Control",
+    "date": "Sep 2024",
+    "uploadDate": "2024-09-25",
+    "image": "cho2024meta.png",
+    "authors": "Seongwoong Cho*, Donggyun Kim*, Jinwoo Lee, Seunghoon Hong",
+  "venue": "NeurIPS 2024",
+    "showMainPage": true,
+    "links": {
+      "paper": "https://openreview.net/forum?id=M5D5rMwLjj",
+      "code": "https://github.com/SeongwoongCho/meta-controller",
+      "bibtex": "@inproceedings{cho2024metacontroller,\n title={Meta-Controller: Few-Shot Imitation of Unseen Embodiments and Tasks in Continuous Control},\n author={Seongwoong Cho and Donggyun Kim and Jinwoo Lee and Seunghoon Hong},\n booktitle={The Thirty-eighth Annual Conference on Neural Information Processing Systems},\n year={2024},\n url={https://openreview.net/forum?id=M5D5rMwLjj}}"
+    }
+  },
+  {
+    "id": "kim2024ode",
+    "title": "Simulation-Free Training of Neural ODEs on Paired Data",
+    "date": "Sep 2024",
+    "uploadDate": "2024-09-25",
+    "image": "kim2024simulation.png",
+    "authors": "Semin Kim*, Jaehoon Yoo*, Jinwoo Kim, Yeonwoo Cha, Saehoon Kim, Seunghoon Hong",
+  "venue": "NeurIPS 2024",
+    "showMainPage": true,
+    "links": {
+      "paper": "https://arxiv.org/abs/2410.22918",
+      "code": "https://github.com/SeminKim/simulation-free-node",
+      "bibtex": "@article{kim2024simfreenode,\n title={Simulation-Free Training of Neural ODEs on Paired Data}, \n author={Semin Kim and Jaehoon Yoo and Jinwoo Kim and Yeonwoo Cha and Saehoon Kim and Seunghoon Hong}, \n journal={arXiv}, \n year={2024}, \n url={https://arxiv.org/abs/2410.22918},}"
+    }
+  },
+  {
+    "id": "lee2024merge",
+    "title": "Learning to Merge Tokens via Decoupled Embedding for Efficient Vision Transformers",
+    "date": "Sep 2024",
+    "uploadDate": "2024-09-25",
+    "image": "lee2024dtem.png",
+    "authors": "Dong Hoon Lee, Seunghoon Hong",
+  "venue": "NeurIPS 2024",
+    "showMainPage": true,
+    "links": {
+      "paper": "https://openreview.net/forum?id=pVPyCgXv57",
+      "code": "https://github.com/movinghoon/dtem",
+      "bibtex": "@inproceedings{lee2024learning,\n title={Learning to Merge Tokens via Decoupled Embedding for Efficient Vision Transformers},n author={Dong Hoon Lee and Seunghoon Hong},\n booktitle={The Thirty-eighth Annual Conference on Neural Information Processing Systems},\n year={2024},\n url={https://openreview.net/forum?id=pVPyCgXv57},}"
+    }
+  },
+  {
+    "id": "kim2024chameleon",
+    "title": "Chameleon: A Data-Efficient Generalist for Dense Visual Prediction in the Wild",
+    "date": "Jul 2024",
+    "uploadDate": "2024-07-01",
+    "image": "kim2024chameleon.png",
+    "authors": "Donggyun Kim, Seongwoong Cho, Semin Kim, Chong Luo, Seunghoon Hong",
+  "venue": "ECCV 2024 <font color=red><b>Oral Presentation</b></font>",
+    "showMainPage": true,
+    "links": {
+      "paper": "https://arxiv.org/abs/2404.18459",
+      "code": "https://github.com/GitGyun/chameleon",
+      "bibtex": "@article{kim2024chameleon,\n author = {Donggyun Kim and Seongwoong Cho and Semin Kim and Chong Luo and Seunghoon Hong},\n title = {Chameleon: A Data-Efficient Generalist for Dense Visual Prediction in the Wild},\n journal = {ECCV},\n year = {2024}\n}"
+    }
+  },
+    {
+    "id": "jung2024learning",
+    "title": "Learning to Compose: Improving Object Centric Learning by Injecting Compositionality",
+    "date": "Jan 2024",
+    "uploadDate": "2024-02-07",
+    "image": "jung2024learning.png",
+    "authors": "Whie Jung, Jaehoon Yoo, Sungjin Ahn, Seunghoon Hong",
+  "venue": "ICLR 2024",
+    "showMainPage": true,
+    "links": {
+      "paper": "https://openreview.net/forum?id=HT2dAhh4uV",
+      "code": "https://github.com/whieya/Learning-to-compose",
+      "bibtex": "@article{jung2024learning,\n author = {Whie Jung and Jaehoon Yoo and Sungjin Ahn and Seunghoon Hong},\n title = {Learning to Compose: Improving Object Centric Learning by Injecting Compositionality},\n journal = {ICLR},\n year = {2024}\n}"
+    }
+    },
+    {
+    "id": "nguyen2023learning",
+    "title": "Learning Symmetrization for Equivariance with Orbit Distance Minimization",
+    "date": "Oct 2023",
+    "uploadDate": "2023-10-30",
+    "image": "nguyen2023learning.png",
+    "authors": "Tien Dat Nguyen*, Jinwoo Kim*, Hongseok Yang, Seunghoon Hong",
+  "venue": "NeurReps Workshop @ NeurIPS 2023",
+    "showMainPage": true,
+    "links": {
+      "paper": "https://arxiv.org/abs/2311.07143",
+      "code": "https://github.com/tiendatnguyen-vision/Orbit-symmetrize",
+      "bibtex": "@article{nguyen2023learning,\n author = {Tien Dat Nguyen and Jinwoo Kim and Hongseok Yang and Seunghoon Hong},\n title = {Learning Symmetrization for Equivariance with Orbit Distance Minimization},\n journal = {NeurIPS Workshop on Symmetry and Geometry in Neural Representations},\n year = {2023}\n}"
+    }
+    },
+    {
+    "id": "hwang2023information",
+    "title": "Information-Theoretic State Space Model for Multi-View Reinforcement Learning",
+    "date": "Jul 2023",
+    "uploadDate": "2023-07-05",
+    "image": "hwang2023information.png",
+    "authors": "HyeongJoo Hwang, Seokin Seo, Youngsoo Jang, Sungyoon Kim, Geon-Hyeong Kim, Seunghoon Hong, Kee-Eung Kim",
+  "venue": "ICML 2023 <font color=red><b>Oral Presentation</b></font>",
+    "showMainPage": false,
+    "links": {
+      "paper": "https://openreview.net/pdf?id=jwy77xkyPt",
+      "code": "https://github.com/gr8joo/F2C",
+      "bibtex": "@article{hwang2023information,\n author = {HyeongJoo Hwang and Seokin Seo and Youngsoo Jang and Sungyoon Kim and Geon-Hyeong Kim and Seunghoon Hong and Kee-Eung Kim},\n title = {Information-Theoretic State Space Model for Multi-View Reinforcement Learning},\n journal = {ICML},\n year = {2023}\n}"
+    }
+    },
+    {
+    "id": "kim2023learning",
+    "title": "Learning Probabilistic Symmetrization for Architecture Agnostic Equivariance",
+    "date": "Jun 2023",
+    "uploadDate": "2023-06-06",
+    "image": "kim2023learning.png",
+    "authors": "Jinwoo Kim, Tien Dat Nguyen, Ayhan Suleymanzade, Hyeokjun An, Seunghoon Hong",
+  "venue": "NeurIPS 2023 <font color=red><b>Spotlight Presentation</b></font>",
+    "showMainPage": true,
+    "links": {
+      "paper": "https://arxiv.org/abs/2306.02866",
+      "code": "https://github.com/jw9730/lps",
+      "bibtex": "@article{kim2023learning,\n author = {Jinwoo Kim and Tien Dat Nguyen and Ayhan Suleymanzade and Hyeokjun An and Seunghoon Hong},\n title = {Learning Probabilistic Symmetrization for Architecture Agnostic Equivariance},\n journal = {NeurIPS},\n year = {2023}\n}"
+    }
+    },
+    {
+    "id": "yoo2023mebt",
+    "title": "Towards End-to-End Generative Modeling of Long Videos with Memory-Efficient Bidirectional Transformers",
+    "date": "Feb 2023",
+    "uploadDate": "2023-02-28",
+    "image": "yoo2023mebt.png",
+    "authors": "Jaehoon Yoo, Semin Kim, Doyup Lee, Chiheon Kim, Seunghoon Hong",
+  "venue": "CVPR 2023",
+    "showMainPage": true,
+    "links": {
+      "project": {
+        "type": "link",
+        "data": "https://sites.google.com/view/mebt-cvpr2023"
+      },
+      "paper": "https://arxiv.org/abs/2303.11251",
+      "code": "https://github.com/Ugness/MeBT",
+      "bibtex": "@article{yoo2023mebt,\n author = {Jaehoon Yoo and Semin Kim and Doyup Lee and Chiheon Kim and Seunghoon Hong},\n title = {Towards End-to-End Generative Modeling of Long Videos with Memory-Efficient Bidirectional Transformers},\n journal = {CVPR},\n year = {2023}\n}"
+    }
+  },
+  {
+    "id": "kim2023vtm",
+    "title": "Universal Few-shot Learning of Dense Prediction Tasks with Visual Token Matching",
+    "date": "Jan 2023",
+    "uploadDate": "2023-01-25",
+    "image": "kim2023vtm.png",
+    "authors": "Donggyun Kim, Jinwoo Kim, Seongwoong Cho, Chong Luo, Seunghoon Hong",
+  "venue": "ICLR 2023 <font color=red><b>Outstanding Paper</b></font>",
+    "showMainPage": true,
+    "links": {
+      "paper": "https://arxiv.org/abs/2303.14969",
+      "code": "https://github.com/GitGyun/visual_token_matching",
+      "bibtex": "@article{kim2023vtm,\n author = {Donggyun Kim and Jinwoo Kim and Seongwoong Cho and Chong Luo and Seunghoon Hong},\n title = {Universal Few-shot Learning of Dense Prediction Tasks with Visual Token Matching},\n journal = {ICLR},\n year = {2023}\n}"
+    }
+  },
+  {
+    "id": "cho2022transformers",
+    "title": "Transformers meet Stochastic Block Models: Attention with Data-Adaptive Sparsity and Cost",
+    "date": "Jul 2022",
+    "uploadDate": "2022-09-15",
+    "image": "cho2022transformers.png",
+    "authors": "Sungjun Cho, Seonwoo Min, Jinwoo Kim, Moontae Lee, Honglak Lee, Seunghoon Hong",
+  "venue": "NeurIPS 2022",
+    "showMainPage": false,
+    "links": {
+      "paper": "https://arxiv.org/pdf/2210.15541.pdf",
+      "code": "https://github.com/sc782/SBM-Transformer",
+      "bibtex": "@article{cho2022transformers,\n author = {Sungjun Cho and Seonwoo Min and Jinwoo Kim and Moontae Lee and Honglak Lee and Seunghoon Hong},\n title = {Pure Transformers are Powerful Graph Learners},\n journal = {arXiv},\n year = {2022}\n}"
+    }
+  },
+  {
+    "id": "kim2022pure",
+    "title": "Pure Transformers are Powerful Graph Learners",
+    "date": "Jul 2022",
+    "uploadDate": "2022-07-15",
+    "image": "kim2022pure.png",
+    "authors": "Jinwoo Kim, Tien Dat Nguyen, Seonwoo Min, Sungjun Cho, Moontae Lee, Honglak Lee, Seunghoon Hong",
+  "venue": "NeurIPS 2022",
+    "showMainPage": true,
+    "links": {
+      "paper": "https://arxiv.org/abs/2207.02505",
+      "code": "https://github.com/jw9730/tokengt",
+      "bibtex": "@article{kim2022pure,\n author = {Jinwoo Kim and Tien Dat Nguyen and Seonwoo Min and Sungjun Cho and Moontae Lee and Honglak Lee and Seunghoon Hong},\n title = {Pure Transformers are Powerful Graph Learners},\n journal = {arXiv},\n year = {2022}\n}"
+    }
+  },
+  {
+    "id": "kim2022equivariant",
+    "title": "Equivariant Hypergraph Neural Networks",
+    "date": "Jul 2022",
+    "uploadDate": "2022-07-15",
+    "image": "kim2022equivariant.png",
+    "authors": "Jinwoo Kim, Saeyoon Oh, Sungjun Cho, Seunghoon Hong",
+  "venue": "ECCV 2022",
+    "showMainPage": true,
+    "links": {
+      "paper": "https://arxiv.org/abs/2208.10428",
+      "code": "https://github.com/jw9730/ehnn",
+      "bibtex": "@article{kim2022equivariant,\n author = {Jinwoo Kim and Saeyoon Oh and Sungjun Cho and Seunghoon Hong},\n title = {Equivariant Hypergraph Neural Networks},\n journal = {arXiv},\n year = {2022}\n}"
+    }
+  },
+  {
+    "id": "kim2022diverse",
+    "title": "Diverse Generative Perturbations On Attention Space For Transferable Adversarial Attacks",
+    "date": "Jun 2022",
+    "uploadDate": "2022-07-15",
+    "image": "kim2022diverse.png",
+    "authors": "Woo Jae Kim, Seunghoon Hong, Sung-Eui Yoon",
+  "venue": "ICIP 2022",
+    "showMainPage": false,
+    "links": {
+      "paper": "https://arxiv.org/abs/2208.05650",
+      "code": "https://github.com/wkim97/ADA",
+      "bibtex": "@article{kim2022diverse,\n author = {Woo Jae Kim and Seunghoon Hong and Sung-Eui Yoon},\n title = {Diverse Generative Perturbations On Attention Space For Transferable Adversarial Attacks},\n journal = {arXiv},\n year = {2022}\n}"
+    }
+  },
+  {
+    "id": "cho2022part",
+    "title": "Part-based Pseudo Label Refinement for Unsupervised Person Re-identification",
+    "date": "Jun 2022",
+    "uploadDate": "2022-07-15",
+    "image": "cho2022part.png",
+    "authors": "Yoonki Cho, Woo Jae Kim, Seunghoon Hong, Sung-Eui Yoon",
+  "venue": "CVPR 2022",
+    "showMainPage": false,
+    "links": {
+      "paper": "https://arxiv.org/abs/2203.14675",
+      "code": "https://github.com/yoonkicho/PPLR",
+      "bibtex": "@inproceedings{cho2022part,\n author = {Yoonki Cho and Woo Jae Kim and Seunghoon Hong and Sung-Eui Yoon},\n title = {Part-based Pseudo Label Refinement for Unsupervised Person Re-identification},\n booktitle = {2022 IEEE/CVF Computer Vision and Pattern Recognition Conference (CVPR)},\n year = {2022}\n}"
+    }
+  },
+  {
+    "id": "kim2022learning",
+    "title": "Learning Continuous Representation of Audio for Arbitrary Scale Super-Resolution",
+    "date": "May 2022",
+    "uploadDate": "2022-07-15",
+    "image": "kim2022learning.png",
+    "authors": "Jaechang Kim, Yunjoo Lee, Seunghoon Hong, Jungseul Ok",
+  "venue": "ICASSP 2022",
+    "showMainPage": false,
+    "links": {
+      "paper": "https://arxiv.org/abs/2111.00195",
+      "code": "https://github.com/ml-postech/lisa",
+      "bibtex": "@inproceedings{kim2022learning,\n author = {Jaechang Kim and Yunjoo Lee and Seunghoon Hong and Jungseul Ok},\n title = {Learning Continuous Representation of Audio for Arbitrary Scale Super-Resolution},\n booktitle = {2022 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)},\n year = {2022}\n}"
+    }
+  },
+  {
+    "id": "lee2022metadta",
+    "title": "MetaDTA: Meta-learning-based Drug-Target Binding Affinity Prediction",
+    "date": "Apr 2022",
+    "uploadDate": "2022-07-15",
+    "image": "lee2022metadta.png",
+    "authors": "Eunjoo Lee, Jiho Yoo, Huisun Lee, Seunghoon Hong",
+  "venue": "MLDD Workshop @ ICLR 2022",
+    "showMainPage": false,
+    "links": {
+      "paper": "https://openreview.net/pdf?id=yzlif16IASM",
+      "bibtex": "@inproceedings{lee2022metadta,\n author = {Eunjoo Lee and Jiho Yoo and Huisun Lee and Seunghoon Hong},\n title = {MetaDTA: Meta-learning-based Drug-Target Binding Affinity Prediction},\n booktitle = {Workshop on Machine Learning for Drug Discovery (MLDD), ICLR 2022},\n year = {2022}\n}"
+    }
+  },
+  {
+    "id": "kim2022multi",
+    "title": "Multi-Task Neural Processes",
+    "date": "Apr 2022",
+    "uploadDate": "2022-02-09",
+    "image": "kim2022multi.png",
+    "authors": "Donggyun Kim, Seongwoong Cho, Wonkwang Lee, Seunghoon Hong",
+  "venue": "ICLR 2022",
+    "showMainPage": true,
+    "links": {
+      "paper": "https://arxiv.org/abs/2110.14953",
+      "code": "https://github.com/GitGyun/multi_task_neural_processes",
+      "bibtex": "@inproceedings{kim2022multi,\n author = {Donggyun Kim and Seongwoong Cho and Wonkwang Lee and Seunghoon Hong},\n title = {Multi-Task Neural Processes},\n booktitle = {10th International Conference on Learning Representations, {ICLR} 2022, Apr 25-29, 2022},\n year = {2022}\n}"
+    }
+  },
+  {
+    "id": "park2022learning",
+    "title": "Learning Economic Indicators by Aggregating Multi-level Geospatial Information",
+    "date": "Feb 2022",
+    "uploadDate": "2022-07-15",
+    "image": "park2022learning.png",
+    "authors": "Sungwon Park, Sungwon Han, Donghyun Ahn, Jaeyeon Kim, Jeasurk Yang, Susang Lee, Seunghoon Hong, Jihee Kim, Sangyoon Park, Hyunjoo Yang, Meeyoung Cha",
+  "venue": "AAAI 2022",
+    "showMainPage": false,
+    "links": {
+      "paper": "https://arxiv.org/abs/2205.01472",
+      "code": "https://github.com/deu30303/districteffect",
+      "bibtex": "@inproceedings{park2022learning,\n author = {Sungwon Park and Sungwon Han and Donghyun Ahn and Jaeyeon Kim and Jeasurk Yang and Susang Lee and Seunghoon Hong and Jihee Kim and Sangyoon Park and Hyunjoo Yang and Meeyoung Cha},\n title = {Learning Economic Indicators by Aggregating Multi-level Geospatial Information},\n booktitle = {2022 AAAI Conference on Artificial Intelligence (AAAI)},\n year = {2022}\n}"
+    }
+  },
+  {
+    "id": "kim2021transformers",
+    "title": "Transformers Generalize DeepSets and Can be Extended to Graphs and Hypergraphs",
+    "date": "Oct 2021",
+    "uploadDate": "2021-10-27",
+    "image": "kim2021transformers.png",
+    "authors": "Jinwoo Kim, Saeyoon Oh, Seunghoon Hong",
+  "venue": "NeurIPS 2021",
+    "showMainPage": true,
+    "links": {
+      "paper": "https://arxiv.org/abs/2110.14416",
+      "code": "https://github.com/jw9730/hot",
+      "bibtex": "@inproceedings{kim2021transformers,\n author = {Jinwoo Kim and Saeyoon Oh and Seunghoon Hong},\n title = {Transformers Generalize DeepSets and Can be Extended to Graphs and Hypergraphs},\n booktitle = {2021 Conference on Neural Information Processing Systems (NeurIPS)},\n year = {2021}\n}\n"
+    }
+  },
+  {
+    "id": "hwang2021multi",
+    "title": "Multi-View Representation Learning via Total Correlation Objective",
+    "date": "Oct 2021",
+    "uploadDate": "2021-10-27",
+    "image": "hwang2021multi.png",
+    "authors": "HyeongJoo Hwang, Geon-hyeong Kim, Seunghoon Hong, Kee-Eung Kim",
+    "venue": "NeurIPS 2021",
+    "showMainPage": false,
+    "links": {
+      "paper": "https://proceedings.neurips.cc/paper/2021/file/65a99bb7a3115fdede20da98b08a370f-Paper.pdf",
+      "bibtex": "@inproceedings{hwang2021multi,\n author = {HyeongJoo Hwang and Geon-hyeong Kim and Seunghoon Hong and Kee-Eung Kim},\n title = {Multi-View Representation Learning via Total Correlation Objective},\n booktitle = {2021 Conference on Neural Information Processing Systems (NeurIPS)},\n year = {2021}\n}"
+    }
+  },
+  {
+    "id": "lee2021learning",
+    "title": "Learning to Generate Novel Classes for Deep Metric Learning",
+    "date": "Oct 2021",
+    "uploadDate": "2021-10-16",
+    "image": "lee2021learning.png",
+    "authors": "Kyungmoon Lee, Sungyeon Kim, Seunghoon Hong, Suha Kwak",
+  "venue": "BMVC 2021",
+    "showMainPage": false,
+    "links": {
+      "paper": "https://arxiv.org/abs/2201.01008",
+      "bibtex": "@inproceedings{lee2021learning,\nauthor = {Lee, Kyungmoon and Kim, Sungyeon and Hong, Seunghoon and Kwak, Suha},\ntitle = {Learning to Generate Novel Classes for Deep Metric Learning},\nbooktitle = {British Machine Vision Conference (BMVC)},\nyear = {2021}\n}"
+    }
+  },
+  {
+    "id": "kim2021setvae",
+    "title": "SetVAE: Learning Hierarchical Composition for Generative Modeling of Set-Structured Data",
+    "date": "Jun 2021",
+    "uploadDate": "2021-06-19",
+    "image": "kim2021setvae.png",
+    "authors": "Jinwoo Kim*, Jaehoon Yoo*, Juho Lee, Seunghoon Hong",
+  "venue": "CVPR 2021",
+    "showMainPage": true,
+    "links": {
+      "project": {
+        "type": "data",
+        "data": "kim2021setvae"
+      },
+      "paper": "https://arxiv.org/abs/2103.15619",
+      "code": "https://github.com/jw9730/setvae",
+      "bibtex": "@inproceedings{kim2021setvae,\n    author    = {Kim, Jinwoo and Yoo, Jaehoon and Lee, Juho and Hong, Seunghoon},\n    title     = {SetVAE: Learning Hierarchical Composition for Generative Modeling of Set-Structured Data},\n    booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},\n    month     = {June},\n    year      = {2021},\n    pages     = {15059-15068}\n}\n"
+    }
+  },
+  {
+    "id": "park2021improving",
+    "title": "Improving Unsupervised Image Clustering With Robust Learning",
+    "date": "Jun 2021",
+    "uploadDate": "2021-06-19",
+    "image": "park2021improving.jpg",
+    "authors": "Sungwon Park*, Sungwon Han*, Sungdong Kim, Danu Kim, Sangkyu Park, Seunghoon Hong, Meeyoung Cha",
+    "venue": "CVPR 2021",
+    "showMainPage": false,
+    "links": {
+      "paper": "https://arxiv.org/abs/2012.11150",
+      "code": "https://github.com/deu30303/RUC",
+      "bibtex": "@inproceedings{park2021improving,\n    author    = {Park, Sungwon and Han, Sungwon and Kim, Sundong and Kim, Danu and Park, Sungkyu and Hong, Seunghoon and Cha, Meeyoung},\n    title     = {Improving Unsupervised Image Clustering With Robust Learning},\n    booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},\n    month     = {June},\n    year      = {2021},\n    pages     = {12278-12287}\n}\n"
+    }
+  },
+  {
+    "id": "lee2021revisiting",
+    "title": "Revisiting Hierarchical Approach for Persistent Long-Term Video Prediction",
+    "date": "May 2021",
+    "uploadDate": "2021-05-03",
+    "image": "lee2021revisiting.gif",
+    "authors": "Wonkwang Lee, Whie Jung, Han Zhang, Ting Chen, Jing Yu Koh, Thomas Huang, Hyungsuk Yoon, Honglak Lee, Seunghoon Hong",
+  "venue": "ICLR 2021",
+    "showMainPage": true,
+    "links": {
+      "project": {
+        "type": "link",
+        "data": "https://1konny.github.io/HVP/"
+      },
+      "paper": "https://arxiv.org/abs/2104.06697",
+      "code": "https://github.com/1Konny/HVP",
+      "bibtex": "@inproceedings{lee2021revisiting,\n  author    = {Wonkwang Lee and\n               Whie Jung and\n               Han Zhang and\n               Ting Chen and\n               Jing Yu Koh and\n               Thomas E. Huang and\n               Hyungsuk Yoon and\n               Honglak Lee and\n               Seunghoon Hong},\n  title     = {Revisiting Hierarchical Approach for Persistent Long-Term Video Prediction},\n  booktitle = {9th International Conference on Learning Representations, {ICLR} 2021,\n               Virtual Event, Austria, May 3-7, 2021},\n  year      = {2021},\n}\n"
+    }
+  },
+  {
+    "id": "seo2021neural",
+    "title": "Neural Contrast Enhancement of CT Image",
+    "date": "Jan 2021",
+    "uploadDate": "2021-01-03",
+    "image": "seo2021neural.jpg",
+    "authors": "Minkyo Seo, Dongkeun Kim, Kyungmoon Lee, Seunghoon Hong, Jae Seok Bae, Jung Hoon Kim, Suha Kwak",
+  "venue": "WACV 2021",
+    "showMainPage": false,
+    "links": {
+      "paper": "https://openaccess.thecvf.com/content/WACV2021/papers/Seo_Neural_Contrast_Enhancement_of_CT_Image_WACV_2021_paper.pdf",
+      "bibtex": "@inproceedings{seo2021neural,\n  author    = {Minkyo Seo and\n               Dongkeun Kim and\n               Kyungmoon Lee and\n               Seunghoon Hong and\n               Jae Seok Bae and\n               Jung Hoon Kim and\n               Suha Kwak},\n  title     = {Neural Contrast Enhancement of {CT} Image},\n  booktitle = {{IEEE} Winter Conference on Applications of Computer Vision, {WACV}\n               2021, Waikoloa, HI, USA, January 3-8, 2021},\n  pages     = {3972--3981},\n  year      = {2021},\n}\n"
+    }
+  },
+  {
+    "id": "hwang2020variational",
+    "title": "Variational Interaction Information Maximization for Cross-domain Disentanglement",
+    "date": "Dec 2020",
+    "uploadDate": "2020-12-06",
+    "image": "hwang2020variational.png",
+    "authors": "HyeongJoo Hwang, Geon-hyeong Kim, Seunghoon Hong, Kee-Eung Kim",
+  "venue": "NeurIPS 2020",
+    "showMainPage": false,
+    "links": {
+      "paper": "https://arxiv.org/abs/2012.04251",
+      "code": "https://github.com/gr8joo/IIAE",
+      "bibtex": "@inproceedings{hwang2020variational,\n  author    = {HyeongJoo Hwang and\n               Geon{-}Hyeong Kim and\n               Seunghoon Hong and\n               Kee{-}Eung Kim},\n  title     = {Variational Interaction Information Maximization for Cross-domain\n               Disentanglement},\n  booktitle = {Advances in Neural Information Processing Systems 33: Annual Conference\n               on Neural Information Processing Systems 2020, NeurIPS 2020, December\n               6-12, 2020, virtual},\n  year      = {2020},\n}\n"
+    }
+  },
+  {
+    "id": "lee2020high",
+    "title": "High-Fidelity Synthesis with Disentangled Representation",
+    "date": "Nov 2020",
+    "uploadDate": "2020-11-13",
+    "image": "lee2020high.png",
+    "authors": "Wonkwang Lee, Donggyun Kim, Seunghoon Hong, Honglak Lee",
+  "venue": "ECCV 2020",
+    "showMainPage": true,
+    "links": {
+      "paper": "https://arxiv.org/abs/2001.04296",
+      "code": "https://github.com/1Konny/idgan",
+      "bibtex": "@inproceedings{lee2020high,\n  author    = {Wonkwang Lee and\n               Donggyun Kim and\n               Seunghoon Hong and\n               Honglak Lee},\n  title     = {High-Fidelity Synthesis with Disentangled Representation},\n  booktitle = {Computer Vision - {ECCV} 2020 - 16th European Conference, Glasgow,\n               UK, August 23-28, 2020, Proceedings, Part {XXVI}},\n  pages     = {157--174},\n  year      = {2020},\n}\n"
+    }
+  },
+  {
+    "id": "lee2020residual",
+    "title": "Residual Neural Processes",
+    "date": "Feb 2020",
+    "uploadDate": "2020-02-07",
+    "image": "lee2020residual.png",
+    "authors": "Byung-Jun Lee, Seunghoon Hong, Kee-Eung Kim",
+  "venue": "AAAI 2020",
+    "showMainPage": false,
+    "links": {
+      "paper": "https://ojs.aaai.org/index.php/AAAI/article/view/5883",
+      "bibtex": "@inproceedings{lee2020residual,\n  author    = {Byung{-}Jun Lee and\n               Seunghoon Hong and\n               Kee{-}Eung Kim},\n  title     = {Residual Neural Processes},\n  booktitle = {The Thirty-Fourth {AAAI} Conference on Artificial Intelligence, {AAAI}\n               2020, The Thirty-Second Innovative Applications of Artificial Intelligence\n               Conference, {IAAI} 2020, The Tenth {AAAI} Symposium on Educational\n               Advances in Artificial Intelligence, {EAAI} 2020, New York, NY, USA,\n               February 7-12, 2020},\n  pages     = {4545--4552},\n  year      = {2020},\n}\n"
+    }
+  },
+  {
+    "id": "jang2019adversarial",
+    "title": "Adversarial Defense via Learning to Generate Diverse Attacks",
+    "date": "Oct 2019",
+    "uploadDate": "2019-10-27",
+    "image": "jang2019adversarial.png",
+    "authors": "Yunseok Jang, Tianchen Zhao, Seunghoon Hong, Honglak Lee",
+  "venue": "ICCV 2019",
+    "showMainPage": false,
+    "links": {
+      "paper": "https://openaccess.thecvf.com/content_ICCV_2019/html/Jang_Adversarial_Defense_via_Learning_to_Generate_Diverse_Attacks_ICCV_2019_paper.html",
+      "code": "https://github.com/YunseokJANG/l2l-da",
+      "bibtex": "@inproceedings{jang2019adversarial,\n  author    = {Yunseok Jang and\n               Tianchen Zhao and\n               Seunghoon Hong and\n               Honglak Lee},\n  title     = {Adversarial Defense via Learning to Generate Diverse Attacks},\n  booktitle = {2019 {IEEE/CVF} International Conference on Computer Vision, {ICCV}\n               2019, Seoul, Korea (South), October 27 - November 2, 2019},\n  pages     = {2740--2749},\n  year      = {2019},\n}\n"
+    }
+  }
+]

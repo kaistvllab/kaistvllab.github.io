@@ -1,0 +1,79 @@
+<!--<link rel="stylesheet" href="/css/header.css">-->
+<header>
+    <!-- JQuery / Bootstrap -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"
+            integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4="
+            crossorigin="anonymous"
+    ></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/octicons/8.5.0/build.css" integrity="sha512-oXqkIy/+iqrHrpoTwFkSLZJpNwoYn9e77QtCNzBi+Jb6uJgTtcdHVy0C+nEpeUfC3fxSbydPxLG+ndikNVvrdQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Icon Set -->
+    <script src="https://unpkg.com/feather-icons"></script>
+    <!-- Resoponsive Design -->
+    <div class="header-desktop">
+        <div class="header-content">
+            <div class="header-grid-desktop">
+                <div class="header-logo" onclick="location.href = '/';">vl</div>
+                <div class="header-spacer"></div>
+                <div class="header-pages">
+                    <div class="header-page-tab" onclick="location.href = '/members/';">members</div>
+                    <div class="header-page-tab" onclick="location.href = '/projects/';">projects</div>
+                    <div class="header-page-tab" onclick="location.href = '/publications/';">publications</div>
+                    <div class="header-page-tab" onclick="location.href = '/courses/';">courses</div>
+                    <div class="header-page-tab" onclick="location.href = '/news/';">news</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="header-mobile">
+        <!-- Script for Toggling Mobile tab -->
+        <div class="header-content">
+            <div class="header-grid-mobile">
+                <div class="header-logo-mobile" onclick="location.href = '/';">vl</div>
+                <div class="header-hamburger-mobile header-hamburger-mobile-show" id="header-hamburger-icon" onclick="toggleMobileTabBar()"><i data-feather="menu"></i></div>
+                <div class="header-close-mobile" id="header-close-icon" onclick="toggleMobileTabBar()"><i data-feather="x"></i></div>
+            </div>
+        </div>
+        <div class="header-mobile-tabs-default" id="header-mobile-tab">
+            <div class="header-mobile-tab-items">
+                <div class="header-mobile-tab-item" onclick="location.href = '/members/';"><div><i class='menu-mobile-list-icon' data-feather="user"></i>members</div></div>
+                <div class="header-mobile-tab-item" onclick="location.href = '/projects/';"><div><i class='menu-mobile-list-icon' data-feather="code"></i>projects</div></div>
+                <div class="header-mobile-tab-item" onclick="location.href = '/publications/';"><div><i class='menu-mobile-list-icon' data-feather="paperclip"></i>publications</div></div>
+                <div class="header-mobile-tab-item" onclick="location.href = '/courses/';"><div><i class='menu-mobile-list-icon' data-feather="book"></i>courses</div></div>
+                <div class="header-mobile-tab-item" onclick="location.href = '/news/';"><div><i class='menu-mobile-list-icon' data-feather="layout"></i>news</div></div>
+            </div>
+        </div>
+        <div class="header-mobile-tab-close-touch" id="header-mobile-tab-close" onclick="toggleMobileTabBar(false)"></div>
+        <script>
+            // ES6
+            let isMenuToggled = false;
+            const menuBar = document.getElementById('header-mobile-tab');
+            const menuHamburgerBar = document.getElementById('header-hamburger-icon');
+            const menuCloseIcon = document.getElementById('header-close-icon');
+            const mobileTap = document.getElementById('header-mobile-tab-close');
+            const toggleMobileTabBar = (forceState) => {
+                isMenuToggled = !isMenuToggled;
+                if (forceState !== undefined) isMenuToggled = forceState;
+                if (isMenuToggled) {
+                    menuBar.classList.add('header-mobile-tabs');
+                    mobileTap.classList.add('show');
+                    menuHamburgerBar.classList.remove('header-hamburger-mobile-show');
+                    menuCloseIcon.classList.add('header-close-mobile-show');
+                }
+                else {
+                    menuBar.classList.remove('header-mobile-tabs');
+                    mobileTap.classList.remove('show');
+                    menuHamburgerBar.classList.add('header-hamburger-mobile-show');
+                    menuCloseIcon.classList.remove('header-close-mobile-show');
+                }
+                // console.log(isMenuToggled, menuBar);
+            }
+        </script>
+    </div>
+    <script>
+        console.log(feather);
+        feather.replace({ 'stroke-width': 1.5 });
+    </script>
+</header>
+
+

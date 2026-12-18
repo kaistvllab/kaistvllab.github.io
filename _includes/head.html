@@ -1,0 +1,56 @@
+
+    <meta charset="UTF-8">
+    <meta lang="ko_KR">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>VL KAIST</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/print_styles.css" media="print">
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/index.css">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/footer.css">
+
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="KAIST Vision and Learning Lab">
+
+    <meta property="og:title" content="KAIST Vision and Learning Lab">
+    <meta property="og:description" content="Vision and Learning Laboratory, KAIST CS">
+    <meta property="og:image" content="https://vllab.kaist.ac.kr/content/index/index.png">
+    <meta property="og:image:alt" content="Image description">
+    <meta property="og:locale" content="ko_KR">
+    <meta property="og:type" content="website">
+
+    <!-- JQuery / Bootstrap -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"
+            integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4="
+            crossorigin="anonymous"
+    ></script>
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/feather-icons@4.28.0/dist/feather.min.js"></script>
+
+    <!-- Fuse -->
+    <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.js"></script>
+
+    <!-- Axios -->
+    <script src="https://unpkg.com/axios@0.22.0/dist/axios.min.js"></script>
+
+    <!-- KaTex -->
+<!--    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.13.18/dist/katex.css" integrity="sha384-ysFyB7Is//Q1JNgERb0bLJokXKM8eWJsjEutGvthoHtBilHWgbdmbYkQZdwCIGIq" crossorigin="anonymous">-->
+<!--    <script src="https://cdn.jsdelivr.net/npm/katex@0.13.18/dist/katex.js" integrity="sha384-UWjC+k927Mtx6WQF5SzKTXLLrOYmzs69HvkUjiKvUwSOljzc+C6PrGquNpOvJBBo" crossorigin="anonymous"></script>-->
+
+    <!-- Markdown -->
+    <script id="hljs" async src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.0.0/highlight.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked@3.0.4/marked.min.js"></script>
+
+    <!-- Fallback image when a profile photo or thumbnail file is missing -->
+    <script>
+        document.addEventListener('error', (e) => {
+            const t = e.target;
+            if (!t || t.tagName !== 'IMG' || t.dataset.fallback) return;
+            t.dataset.fallback = '1';
+            if (t.src.includes('/members/profile-image/')) t.src = '/content/members/profile-image/no-profile.png';
+            else if (t.src.includes('/thumbnail/')) t.src = t.src.replace(/[^/]+$/, 'placeholder.png');
+        }, true);
+    </script>
